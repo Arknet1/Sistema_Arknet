@@ -28,6 +28,7 @@ import {
   X,
   ChevronDown,
 } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { useCart } from '@/lib/cart'
 import { useWishlist } from '@/lib/wishlist-store'
 import { dataStore, StoreProduct, ProductVariant } from '@/lib/data-store'
@@ -540,7 +541,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                 </div>
 
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
-                  <Headphones className="h-5 w-5 text-amber-600 mx-auto mb-1" />
+                  <Headphones className="h-5 w-5 text-primary mx-auto mb-1" />
                   <p className="text-[10px] font-bold text-slate-800 uppercase">Suporte Técnico</p>
                   <p className="text-[9px] text-slate-500">Assistência J.Matos</p>
                 </div>
@@ -561,8 +562,8 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                       {product.brand}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-full">
-                    <ShieldCheck className="h-3.5 w-3.5 text-amber-600" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200/90 px-3 py-1 rounded-full">
+                    <ShieldCheck className="h-3.5 w-3.5 text-slate-600" />
                     <span>Garantia: {product.warranty || '12 Meses'}</span>
                   </span>
                 </div>
@@ -807,16 +808,16 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                     href={`https://wa.me/244935208449?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 rounded-xl text-xs font-bold uppercase flex items-center justify-center gap-2 transition"
+                    className="p-3.5 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2.5 shadow-sm hover:shadow transition-all"
                   >
-                    <MessageCircle className="h-4 w-4 text-emerald-600" />
+                    <FaWhatsapp className="h-4.5 w-4.5 text-white shrink-0" />
                     <span>Encomendar via WhatsApp</span>
                   </a>
 
                   <button
                     type="button"
                     onClick={() => setIsProformaModalOpen(true)}
-                    className="p-3 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 rounded-xl text-xs font-bold uppercase flex items-center justify-center gap-2 transition cursor-pointer"
+                    className="p-3.5 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] border border-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <FileText className="h-4 w-4 text-slate-600" />
                     <span>Gerar Cotação Proforma</span>
@@ -964,8 +965,9 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold shrink-0">
-                    Garantia: {product.warranty || '12 Meses'}
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 border border-slate-200/90 rounded-lg text-xs font-semibold shrink-0">
+                    <ShieldCheck className="h-3.5 w-3.5 text-slate-500" />
+                    <span>Garantia: {product.warranty || '12 Meses'}</span>
                   </span>
                   <span className="text-xs font-mono text-slate-400 shrink-0">
                     {technicalSpecs.length} parâmetros
@@ -1274,9 +1276,9 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold uppercase rounded-xl text-center flex items-center justify-center gap-2 shadow-md transition"
+                  className="flex-1 py-3.5 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] text-white font-bold rounded-xl text-center flex items-center justify-center gap-2.5 shadow-sm transition-all"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <FaWhatsapp className="h-5 w-5 text-white" />
                   <span>Pedir Proforma Oficial no WhatsApp</span>
                 </a>
               </div>
