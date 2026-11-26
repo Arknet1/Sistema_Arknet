@@ -523,7 +523,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
               {/* Trust Badges */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
-                  <ShieldCheck className="h-5 w-5 text-emerald-600 mx-auto mb-1" />
+                  <ShieldCheck className="h-5 w-5 text-primary mx-auto mb-1" />
                   <p className="text-[10px] font-bold text-slate-800 uppercase">100% Original</p>
                   <p className="text-[9px] text-slate-500 font-medium">{product.warranty || 'Garantia Oficial'}</p>
                 </div>
@@ -535,7 +535,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                 </div>
 
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
-                  <FileText className="h-5 w-5 text-indigo-600 mx-auto mb-1" />
+                  <FileText className="h-5 w-5 text-primary mx-auto mb-1" />
                   <p className="text-[10px] font-bold text-slate-800 uppercase">Fatura Proforma</p>
                   <p className="text-[9px] text-slate-500">Com NIF Empresarial</p>
                 </div>
@@ -592,19 +592,19 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                 </div>
 
                 <div className="sm:text-right shrink-0">
-                  <span className={`inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-lg ${
+                  <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-lg border ${
                     !isOutOfStock
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-amber-100 text-amber-800'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                      : 'bg-sky-50 text-sky-800 border-sky-200/80'
                   }`}>
                     {!isOutOfStock ? (
                       <>
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
                         Disponível em Stock
                       </>
                     ) : (
                       <>
-                        <Truck className="h-3.5 w-3.5" />
+                        <Truck className="h-3.5 w-3.5 text-sky-600" />
                         Em Trânsito
                       </>
                     )}
@@ -826,14 +826,15 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
 
                 {/* Feedback de Carrinho */}
                 {isInCart && cartItem && (
-                  <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-950">
-                    <span className="font-medium">
-                      ✓ Configuração <strong>{variantLabel || product.name}</strong> ({cartItem.quantity} un.) no carrinho.
+                  <div className="p-3.5 bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between text-xs text-slate-800">
+                    <span className="font-medium flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <span>Configuração <strong>{variantLabel || product.name}</strong> ({cartItem.quantity} un.) no carrinho.</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => removeItem(cartItemId)}
-                      className="text-rose-600 hover:underline font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                      className="text-rose-600 hover:underline font-bold text-[11px] flex items-center gap-1 cursor-pointer shrink-0 ml-2"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Remover</span>
