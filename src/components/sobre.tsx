@@ -52,7 +52,7 @@ export default function Sobre() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.75 }}
               viewport={{ once: true }}
-              className="absolute bottom-0 right-0 sm:-bottom-6 sm:-right-6 bg-primary text-white p-4 sm:p-6 shadow-2xl"
+              className="absolute bottom-3 right-3 md:-bottom-6 md:-right-6 bg-primary text-white p-4 sm:p-6 shadow-2xl"
             >
               <p className="text-3xl sm:text-4xl font-black">10+</p>
               <p className="text-[11px] sm:text-xs font-medium text-white/70 uppercase tracking-wider mt-1">Anos de experiência</p>
@@ -92,7 +92,7 @@ export default function Sobre() {
                 {/* Lista de características com entrada faseada */}
             <motion.div
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
-              className="mt-10 grid grid-cols-2 gap-4"
+              className="mt-10 grid grid-cols-1 min-[380px]:grid-cols-2 gap-3.5 sm:gap-4"
             >
               {features.map((item, idx) => (
                 <motion.div
@@ -130,14 +130,14 @@ export default function Sobre() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mt-24 grid grid-cols-2 md:grid-cols-4 bg-white border border-slate-200 divide-x divide-slate-200 overflow-hidden shadow-sm"
+          className="mt-16 sm:mt-24 grid grid-cols-2 md:grid-cols-4 bg-white border border-slate-200 overflow-hidden shadow-sm"
         >
           {metrics.map((metric, idx) => (
-            <div key={idx} className="p-4 sm:p-8 text-center group hover:bg-primary transition-all duration-300 cursor-default">
-              <p className="text-4xl font-black text-primary group-hover:text-white transition-colors duration-300">
+            <div key={idx} className="p-4 sm:p-8 text-center group hover:bg-primary transition-all duration-300 cursor-default border-slate-200 border-b md:border-b-0 odd:border-r md:border-r md:last:border-r-0 [&:nth-last-child(-n+2)]:border-b-0">
+              <p className="text-3xl sm:text-4xl font-black text-primary group-hover:text-white transition-colors duration-300">
                 <CountUp to={metric.to} suffix={metric.suffix} duration={1.8 + idx * 0.15} />
               </p>
-              <p className="mt-2 text-sm text-slate-500 group-hover:text-white/75 transition-colors duration-300 font-medium">
+              <p className="mt-2 text-xs sm:text-sm text-slate-500 group-hover:text-white/75 transition-colors duration-300 font-medium">
                 {metric.label}
               </p>
             </div>

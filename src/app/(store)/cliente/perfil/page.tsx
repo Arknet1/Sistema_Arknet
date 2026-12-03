@@ -350,11 +350,11 @@ function ClientePerfilContent() {
   }
 
   return (
-    <main className="min-h-screen pt-28 pb-20 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6">
+    <main className="min-h-dvh pt-28 pb-20 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Customer Header Banner */}
-        <div className="bg-slate-950 text-white p-8 border border-slate-800 shadow-md mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-slate-950 text-white p-5 sm:p-8 border border-slate-800 shadow-md mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <div className="h-16 w-16 rounded-full bg-primary/20 border-2 border-primary text-primary flex items-center justify-center font-extrabold text-2xl shrink-0">
               {customer.name.charAt(0)}
@@ -622,7 +622,7 @@ function ClientePerfilContent() {
 
         {/* TAB 1: Profile & Company Details */}
         {activeTab === 'perfil' && (
-          <div className="bg-white border border-slate-200 p-8 shadow-xs">
+          <div className="bg-white border border-slate-200 p-5 sm:p-8 shadow-xs">
             <h3 className="text-lg font-extrabold text-slate-900 mb-2">Informações Pessoais & Faturação</h3>
             <p className="text-xs text-slate-500 mb-6">
               Mantenha os seus dados atualizados para agilizar o processamento de encomendas e faturas.
@@ -639,7 +639,7 @@ function ClientePerfilContent() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none"
+                    className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none"
                   />
                 </div>
 
@@ -651,7 +651,7 @@ function ClientePerfilContent() {
                     type="email"
                     disabled
                     value={customer.email}
-                    className="w-full px-4 py-2.5 text-sm border border-slate-200 bg-slate-100 text-slate-500 font-mono cursor-not-allowed"
+                    className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-200 bg-slate-100 text-slate-500 font-mono cursor-not-allowed"
                   />
                 </div>
               </div>
@@ -666,7 +666,7 @@ function ClientePerfilContent() {
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
+                    className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
                   />
                 </div>
 
@@ -678,7 +678,7 @@ function ClientePerfilContent() {
                     type="text"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none"
+                    className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none"
                   />
                 </div>
               </div>
@@ -692,7 +692,7 @@ function ClientePerfilContent() {
                     type="text"
                     value={formData.nif}
                     onChange={(e) => setFormData({ ...formData, nif: e.target.value })}
-                    className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
+                    className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
                   />
                 </div>
 
@@ -704,7 +704,7 @@ function ClientePerfilContent() {
                     type="text"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none"
+                    className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none"
                   />
                 </div>
               </div>
@@ -717,7 +717,7 @@ function ClientePerfilContent() {
                   rows={3}
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  className="w-full p-3 text-sm border border-slate-300 focus:border-primary focus:outline-none resize-none"
+                  className="w-full p-3 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none resize-none"
                 />
               </div>
 
@@ -1182,7 +1182,7 @@ function ClientePerfilContent() {
         {activeTab === 'seguranca' && (
           <div className="space-y-8">
             {/* Change Password Card */}
-            <div className="bg-white border border-slate-200 p-8 shadow-xs max-w-2xl">
+            <div className="bg-white border border-slate-200 p-5 sm:p-8 shadow-xs max-w-2xl">
               <div className="flex items-center gap-2 mb-2">
                 <Lock className="h-5 w-5 text-primary" />
                 <h3 className="text-lg font-extrabold text-slate-900">Alteração Segura de Palavra-passe</h3>
@@ -1202,7 +1202,7 @@ function ClientePerfilContent() {
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
+                    className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
                   />
                 </div>
 
@@ -1217,7 +1217,7 @@ function ClientePerfilContent() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Mínimo 6 caracteres"
-                      className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
+                      className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
                     />
                   </div>
 
@@ -1231,7 +1231,7 @@ function ClientePerfilContent() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Repita a nova palavra-passe"
-                      className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
+                      className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-primary focus:outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -1269,7 +1269,7 @@ function ClientePerfilContent() {
             </div>
 
             {/* Active Sessions & Devices */}
-            <div className="bg-white border border-slate-200 p-8 shadow-xs max-w-2xl">
+            <div className="bg-white border border-slate-200 p-5 sm:p-8 shadow-xs max-w-2xl">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-5 w-5 text-blue-600" />
@@ -1377,7 +1377,7 @@ function ClientePerfilContent() {
               </div>
 
               {/* Printable Ticket Badge Container */}
-              <div className="p-8 sm:p-10 text-slate-800">
+              <div className="p-5 sm:p-10 text-slate-800">
                 
                 {/* Badge Header with Hologram effect */}
                 <div className="bg-gradient-to-r from-[#020817] via-[#10316b] to-[#020817] text-white p-6 rounded-t-xl relative overflow-hidden border-b-4 border-blue-500">

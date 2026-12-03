@@ -58,7 +58,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={{ toasts, toast, success, error, info, warning, removeToast }}>
       {children}
       {/* Toast Notification Container */}
-      <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 max-w-md w-full pointer-events-none px-4 sm:px-0">
+      <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:bottom-6 sm:right-6 z-[100] flex flex-col gap-3 sm:max-w-md sm:w-full pointer-events-none pb-[env(safe-area-inset-bottom)]">
         <AnimatePresence>
           {toasts.map((t) => {
             const icons = {

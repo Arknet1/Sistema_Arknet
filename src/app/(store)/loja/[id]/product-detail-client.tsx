@@ -400,7 +400,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
     : getPackageContents(product, currentVariant)
 
   return (
-    <main className="min-h-screen pt-28 pb-20 bg-slate-50">
+    <main className="min-h-screen pt-6 sm:pt-8 pb-20 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Breadcrumb Navigation */}
@@ -417,14 +417,14 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
         </nav>
 
         {/* TOP PRODUCT SHOWCASE CARD */}
-        <div className="bg-white border border-slate-200 rounded-3xl shadow-sm p-6 sm:p-10 mb-10 overflow-hidden">
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
+        <div className="bg-white border border-slate-200 rounded-3xl shadow-sm p-4 sm:p-8 lg:p-10 mb-10 overflow-hidden">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
             {/* Left: Gallery & Image Showcase (6 cols) */}
-            <div className="lg:col-span-6 space-y-4">
+            <div className="lg:col-span-6 space-y-4 min-w-0">
               
               <div className="relative bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden group">
-                <div className="h-[360px] sm:h-[440px] w-full flex items-center justify-center p-8 bg-gradient-to-b from-white to-slate-50">
+                <div className="aspect-square sm:aspect-4/3 max-h-[340px] sm:max-h-[440px] w-full flex items-center justify-center p-4 sm:p-8 bg-gradient-to-b from-white to-slate-50">
                   {activeImage ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
@@ -441,27 +441,27 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                 </div>
 
                 {/* Badges Flutuantes */}
-                <div className="absolute top-4 left-4 flex flex-col gap-1.5">
+                <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 flex flex-col gap-1.5 max-w-[calc(100%-7.5rem)]">
                   {product.featured && (
-                    <span className="px-3 py-1 bg-secondary text-slate-950 text-[10px] font-black uppercase tracking-wider rounded-lg shadow-sm">
+                    <span className="px-2.5 sm:px-3 py-1 bg-secondary text-slate-950 text-[10px] font-black uppercase tracking-wider rounded-lg shadow-sm w-fit">
                       Destaque J.Matos
                     </span>
                   )}
                   {!isOutOfStock ? (
-                    <span className="px-3 py-1 bg-slate-900 text-white text-[10px] font-black uppercase tracking-wider rounded-lg shadow-sm flex items-center gap-1 border border-slate-800">
-                      <Check className="h-3 w-3 text-primary" />
-                      Disponível em Stock
+                    <span className="px-2.5 sm:px-3 py-1 bg-slate-900 text-white text-[10px] font-black uppercase tracking-wider rounded-lg shadow-sm flex items-center gap-1 border border-slate-800 w-fit">
+                      <Check className="h-3 w-3 text-primary shrink-0" />
+                      <span className="truncate">Disponível em Stock</span>
                     </span>
                   ) : (
-                    <span className="px-3 py-1 bg-slate-900 text-white text-[10px] font-black uppercase tracking-wider rounded-lg shadow-sm flex items-center gap-1 border border-slate-800">
-                      <Truck className="h-3 w-3 text-secondary" />
-                      Em Trânsito / Reserva Aberta
+                    <span className="px-2.5 sm:px-3 py-1 bg-slate-900 text-white text-[10px] font-black uppercase tracking-wider rounded-lg shadow-sm flex items-center gap-1 border border-slate-800 w-fit">
+                      <Truck className="h-3 w-3 text-secondary shrink-0" />
+                      <span className="truncate">Em Trânsito / Reserva</span>
                     </span>
                   )}
                 </div>
 
                 {/* Favorite & Share Buttons */}
-                <div className="absolute top-4 right-4 flex items-center gap-2">
+                <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 flex items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -976,7 +976,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                 </div>
               </div>
 
-              <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
+              <div className="border border-slate-200 rounded-2xl overflow-x-auto shadow-2xs">
                 <table className="w-full text-xs text-left">
                   <tbody className="divide-y divide-slate-200">
                     {technicalSpecs.map((spec, i) => (
@@ -1185,9 +1185,9 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
       {/* MODAL DE COTAÇÃO PROFORMA RÁPIDA */}
       {isProformaModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
-          <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90dvh]">
             
-            <div className="p-6 bg-slate-900 text-white flex items-center justify-between">
+            <div className="p-5 sm:p-6 bg-slate-900 text-white flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-primary">Cotação Institucional</span>
                 <h3 className="text-lg font-black">Emissão de Proforma Online</h3>
@@ -1195,7 +1195,8 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
               <button
                 type="button"
                 onClick={() => setIsProformaModalOpen(false)}
-                className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                aria-label="Fechar modal"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1244,7 +1245,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                     value={proformaClientName}
                     onChange={(e) => setProformaClientName(e.target.value)}
                     placeholder="Ex: Sonangol E.P. / Banco BAI"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-primary focus:bg-white"
+                    className="w-full p-2.5 min-h-[44px] text-base lg:text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-primary focus:bg-white"
                   />
                 </div>
 
@@ -1257,7 +1258,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                     value={proformaClientNif}
                     onChange={(e) => setProformaClientNif(e.target.value)}
                     placeholder="Ex: 5001234567"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-primary focus:bg-white"
+                    className="w-full p-2.5 min-h-[44px] text-base lg:text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-primary focus:bg-white"
                   />
                 </div>
               </div>

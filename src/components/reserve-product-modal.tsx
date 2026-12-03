@@ -117,14 +117,15 @@ export default function ReserveProductModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92dvh]">
         
         {/* Modal Header */}
         <div className="relative bg-gradient-to-r from-slate-900 via-slate-800 to-primary-950 p-5 sm:p-6 text-white shrink-0">
           <button
             type="button"
             onClick={handleClose}
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition"
+            className="absolute top-3 right-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition"
+            aria-label="Fechar"
           >
             <X className="h-5 w-5" />
           </button>
@@ -247,7 +248,8 @@ export default function ReserveProductModal({
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1}
-                    className="p-2 text-slate-600 hover:bg-slate-100 disabled:opacity-30 transition"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-slate-600 hover:bg-slate-100 disabled:opacity-30 transition"
+                    aria-label="Diminuir quantidade"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -257,7 +259,8 @@ export default function ReserveProductModal({
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="p-2 text-slate-600 hover:bg-slate-100 transition"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-slate-600 hover:bg-slate-100 transition"
+                    aria-label="Aumentar quantidade"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -278,7 +281,7 @@ export default function ReserveProductModal({
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Ex: Eng. Manuel Silva"
-                      className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className="w-full pl-9 pr-3 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-xl text-base lg:text-sm text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                     />
                   </div>
                 </div>
@@ -296,7 +299,7 @@ export default function ReserveProductModal({
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="email@empresa.co.ao"
-                        className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-xl text-base lg:text-sm text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -313,7 +316,7 @@ export default function ReserveProductModal({
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+244 923 000 000"
-                        className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-xl text-base lg:text-sm text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -330,7 +333,7 @@ export default function ReserveProductModal({
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Ex: Banco Comercial / Empresa Lda"
-                      className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                      className="w-full pl-9 pr-3 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-xl text-base lg:text-sm text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                     />
                   </div>
                 </div>
@@ -344,7 +347,7 @@ export default function ReserveProductModal({
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     placeholder="Ex: Urgência na receção, necessidade de acessórios adicionais..."
-                    className="w-full p-3 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none"
+                    className="w-full p-3 bg-white border border-slate-300 rounded-xl text-base lg:text-sm text-slate-900 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none"
                   />
                 </div>
               </div>

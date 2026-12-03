@@ -111,7 +111,7 @@ export default function LojaMobileDrawer({
 
                 <div className="pt-2 border-t border-slate-200 flex flex-col gap-1">
                   <Link
-                    href="/cliente/pedidos"
+                    href="/cliente/perfil?tab=pedidos"
                     onClick={onClose}
                     className="text-xs font-semibold text-slate-700 hover:text-primary py-1"
                   >

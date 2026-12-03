@@ -152,38 +152,38 @@ export default function LojaClient() {
       {/* Barra de Confiança estilo NCR Angola */}
       <div className="bg-white border-b border-slate-100 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
-          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 divide-y min-[420px]:divide-y-0 min-[420px]:divide-x divide-slate-100 text-slate-800">
-            <div className="flex items-center gap-3 px-2 py-1">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-slate-800">
+            <div className="flex items-center gap-3 px-2 py-1.5 border-b min-[420px]:border-b-0 border-slate-100">
               <div className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
                 <Store className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-900 leading-tight">Multicaixa & Transferência</p>
                 <p className="text-[11px] text-slate-500">Express ou Referência</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 px-2 py-1 sm:pl-4">
+            <div className="flex items-center gap-3 px-2 py-1.5 border-b min-[420px]:border-b-0 lg:border-l border-slate-100 lg:pl-4">
               <div className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
                 <Headphones className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-900 leading-tight">Suporte Técnico Online</p>
                 <p className="text-[11px] text-slate-500">+244 935 208 449</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 px-2 py-1 sm:pl-4">
+            <div className="flex items-center gap-3 px-2 py-1.5 border-b min-[420px]:border-b-0 lg:border-l border-slate-100 lg:pl-4">
               <div className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
                 <Package className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-900 leading-tight">Envio Nacional</p>
                 <p className="text-[11px] text-slate-500">Entregas seguras em Angola</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 px-2 py-1 sm:pl-4">
+            <div className="flex items-center gap-3 px-2 py-1.5 lg:border-l border-slate-100 lg:pl-4">
               <div className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
                 <ShieldCheck className="h-5 w-5" />
               </div>
@@ -203,7 +203,7 @@ export default function LojaClient() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="h-12 px-4 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 text-sm outline-none text-slate-700 min-w-[150px] hidden sm:block"
+            className="h-12 px-4 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 text-base lg:text-sm outline-none text-slate-700 min-w-[150px] hidden sm:block"
           >
             <option value="Todos">Todas Categorias</option>
             {visibleCategories.filter(c => c.name !== 'Todos').map(cat => (
@@ -218,7 +218,7 @@ export default function LojaClient() {
               placeholder="Buscar produtos por nome ou características..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-12 outline-none text-base sm:text-sm text-slate-900 placeholder:text-slate-400"
+              className="w-full h-12 outline-none text-base lg:text-sm text-slate-900 placeholder:text-slate-400"
             />
           </div>
 
@@ -227,7 +227,7 @@ export default function LojaClient() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="h-12 px-4 bg-white text-sm outline-none text-slate-600 cursor-pointer font-medium"
+              className="h-12 px-4 bg-white text-base lg:text-sm outline-none text-slate-600 cursor-pointer font-medium"
             >
               <option value="relevance">Relevância</option>
               <option value="price-asc">Menor Preço</option>
@@ -249,7 +249,7 @@ export default function LojaClient() {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full h-11 px-3 bg-slate-50 border border-slate-200 text-base sm:text-xs outline-none"
+                className="w-full h-11 px-3 bg-slate-50 border border-slate-200 text-base lg:text-xs outline-none"
               >
                 <option value="Todos">Todas Categorias</option>
                 {visibleCategories.filter(c => c.name !== 'Todos').map(cat => (
@@ -271,7 +271,7 @@ export default function LojaClient() {
 
         {/* CARROSSEL DE PRODUTOS EM DESTAQUE (DESIGN LIMPO SEM FUNDO ESCURO) */}
         {featuredProducts.length > 0 && selectedCategory === 'Todos' && !searchTerm && (
-          <div className="mb-14 p-6 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs">
+          <div className="mb-14 p-4 sm:p-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-0.5 rounded-full mb-2">
@@ -290,16 +290,18 @@ export default function LojaClient() {
                 <button
                   type="button"
                   onClick={() => scrollCarousel('left')}
-                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-slate-700 shadow-2xs hover:shadow-xs transition cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-slate-700 shadow-2xs hover:shadow-xs transition cursor-pointer"
                   title="Anterior"
+                  aria-label="Produto em destaque anterior"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollCarousel('right')}
-                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-slate-700 shadow-2xs hover:shadow-xs transition cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-slate-700 shadow-2xs hover:shadow-xs transition cursor-pointer"
                   title="Seguinte"
+                  aria-label="Próximo produto em destaque"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -309,12 +311,12 @@ export default function LojaClient() {
             {/* Trilho de Cards Deslizante */}
             <div
               ref={carouselRef}
-              className="flex gap-5 overflow-x-auto pb-3 pt-1 scroll-smooth snap-x snap-mandatory [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-full"
+              className="flex gap-4 sm:gap-5 overflow-x-auto pb-3 pt-1 scroll-smooth snap-x snap-mandatory [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-full"
             >
               {featuredProducts.map((p) => (
                 <div
                   key={`featured-${p.id}`}
-                  className="w-[260px] sm:w-[280px] lg:w-[290px] shrink-0 snap-start flex flex-col"
+                  className="w-[235px] min-[375px]:w-[260px] sm:w-[280px] lg:w-[290px] shrink-0 snap-start flex flex-col"
                 >
                   <ProductCard product={p as any} />
                 </div>
@@ -369,7 +371,7 @@ export default function LojaClient() {
           </aside>
 
           {/* Grid de Todos os Produtos */}
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-slate-500 font-medium">
                 Catálogo Geral de Equipamentos
@@ -381,7 +383,7 @@ export default function LojaClient() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="md:hidden px-3 py-1.5 border border-slate-200 bg-white text-xs outline-none text-slate-600 font-medium"
+                  className="md:hidden min-h-[44px] px-3 py-2 border border-slate-200 bg-white text-base md:text-xs outline-none text-slate-600 font-medium"
                 >
                   <option value="relevance">Relevância</option>
                   <option value="price-asc">Menor Preço</option>
@@ -389,7 +391,7 @@ export default function LojaClient() {
                 </select>
                 <button
                   onClick={() => setShowMobileFilters(!showMobileFilters)}
-                  className="md:hidden flex items-center gap-1.5 border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 font-medium"
+                  className="md:hidden min-h-[44px] flex items-center gap-1.5 border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-600 font-medium"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   Filtros

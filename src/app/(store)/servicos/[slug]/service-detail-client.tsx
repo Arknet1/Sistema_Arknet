@@ -119,7 +119,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
                 {service.category || 'Solução Empresarial'}
               </span>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
+              <h1 className="text-[clamp(1.75rem,5.5vw,3.75rem)] font-black text-white leading-[1.1] tracking-tight break-words">
                 {service.name}
               </h1>
 
@@ -154,7 +154,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
 
             {/* Caixa Representativa / Ilustrativa */}
             <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="relative p-10 bg-slate-900 border border-slate-800 text-white rounded-2xl shadow-2xl text-center flex flex-col items-center w-full max-w-sm">
+              <div className="relative p-6 sm:p-10 bg-slate-900 border border-slate-800 text-white rounded-2xl shadow-2xl text-center flex flex-col items-center w-full max-w-sm">
                 <div className="p-6 bg-primary text-white rounded-xl mb-4 shadow-lg">
                   <Icon className="h-16 w-16" />
                 </div>
@@ -176,7 +176,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
           <div className="lg:col-span-12 space-y-16">
 
             {/* 2. O que inclui */}
-            <div className="bg-white p-8 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
+            <div className="bg-white p-5 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
               <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
                 <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
                   <Layers className="h-5 w-5" />
@@ -202,7 +202,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
             </div>
 
             {/* 3. Para quem é */}
-            <div className="bg-white p-8 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
+            <div className="bg-white p-5 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2.5 bg-secondary/10 text-secondary rounded-lg">
                   <Building2 className="h-5 w-5" />
@@ -218,7 +218,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
             </div>
 
             {/* 4. Benefícios Principais (3 Cartões) */}
-            <div className="bg-white p-8 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
+            <div className="bg-white p-5 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
               <div className="mb-6 border-b border-slate-100 pb-4">
                 <h2 className="text-xl font-extrabold text-slate-900">
                   Benefícios Estratégicos
@@ -248,7 +248,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
             </div>
 
             {/* 5. Como Funciona (Passos) */}
-            <div className="bg-white p-8 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
+            <div className="bg-white p-5 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
               <div className="mb-8 border-b border-slate-100 pb-4">
                 <h2 className="text-xl font-extrabold text-slate-900">
                   Como funciona a contratação e implementação
@@ -282,7 +282,7 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
             </div>
 
             {/* 6. Perguntas Frequentes Específicas do Serviço */}
-            <div className="bg-white p-8 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
+            <div className="bg-white p-5 sm:p-10 border border-slate-200 shadow-xs rounded-2xl">
               <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
                 <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
                   <HelpCircle className="h-5 w-5" />

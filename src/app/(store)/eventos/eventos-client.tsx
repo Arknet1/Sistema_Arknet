@@ -153,9 +153,9 @@ export default function EventosClient() {
       <main className="bg-white pt-20">
         {/* HERO */}
         <section className="relative bg-[#020817] text-white overflow-hidden">
-          <div className="grid lg:grid-cols-2 min-h-[600px]">
+          <div className="grid lg:grid-cols-2 min-h-[420px] lg:min-h-[560px]">
             <div className="flex items-center">
-              <div className="px-6 lg:px-16 py-20 max-w-2xl">
+              <div className="px-6 lg:px-16 py-14 sm:py-20 max-w-2xl">
                 <p className="text-xs uppercase tracking-[0.2em] text-red-600 font-bold mb-6">
                   Eventos &amp; Networking
                 </p>
@@ -165,10 +165,10 @@ export default function EventosClient() {
                   alt="Arknet"
                   width={200}
                   height={200}
-                  className="mb-10"
+                  className="mb-8 sm:mb-10 h-14 sm:h-16 w-auto"
                 />
 
-                <h1 className="text-5xl lg:text-7xl font-extrabold uppercase leading-tight">
+                <h1 className="text-[clamp(2rem,7vw,4.5rem)] font-extrabold uppercase leading-tight break-words">
                   {mockEventsInfo.heroTitle}
                 </h1>
 
@@ -237,7 +237,7 @@ export default function EventosClient() {
               {mockEventsHighlights.map((item) => (
                 <div
                   key={item.id}
-                  className="p-8 border-r border-b lg:border-b-0 border-slate-200 last:border-r-0"
+                  className="p-6 sm:p-8 border-b lg:border-b-0 md:odd:border-r lg:border-r lg:last:border-r-0 border-slate-200 last:border-b-0 md:[&:nth-last-child(-n+2)]:border-b-0"
                 >
                   <CheckCircle2 className="h-7 w-7 text-red-600 mb-5" />
                   <h3 className="text-lg font-bold text-[#020817]">{item.title}</h3>
@@ -310,7 +310,7 @@ export default function EventosClient() {
                         </div>
                       )}
 
-                      <div className="p-8 flex-1 flex flex-col justify-between">
+                      <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center gap-4 text-xs font-bold text-red-600 mb-3">
                             <span className="flex items-center gap-1.5">
@@ -333,7 +333,7 @@ export default function EventosClient() {
                             {evt.description}
                           </p>
 
-                          <div className="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-4 border-t border-slate-100">
                             <span className="flex items-center gap-1.5 font-medium">
                               <MapPin className="h-4 w-4 text-red-600" />
                               {evt.location}
@@ -484,7 +484,7 @@ export default function EventosClient() {
             onClick={handleCloseModal}
           />
 
-          <div className="relative w-full max-w-lg bg-white border border-slate-200 shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-lg bg-white border border-slate-200 shadow-2xl overflow-hidden z-10 max-h-[90dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="px-6 py-5 border-b border-slate-100 bg-[#020817] text-white">
               <div className="flex items-start justify-between">
@@ -509,7 +509,8 @@ export default function EventosClient() {
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="text-slate-400 hover:text-white p-1 transition"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-white p-1 -mr-2 -mt-2 transition"
+                  aria-label="Fechar modal"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -616,7 +617,7 @@ export default function EventosClient() {
                       value={formData.name}
                       onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                       placeholder="ex: João Manuel da Silva"
-                      className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition bg-slate-50/50"
+                      className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition bg-slate-50/50"
                     />
                   </div>
 
@@ -633,7 +634,7 @@ export default function EventosClient() {
                         value={formData.email}
                         onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                         placeholder="email@empresa.co.ao"
-                        className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition bg-slate-50/50"
+                        className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition bg-slate-50/50"
                       />
                     </div>
                     <div>
@@ -647,7 +648,7 @@ export default function EventosClient() {
                         value={formData.phone}
                         onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
                         placeholder="+244 9XX XXX XXX"
-                        className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition bg-slate-50/50"
+                        className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition bg-slate-50/50"
                       />
                     </div>
                   </div>
@@ -663,7 +664,7 @@ export default function EventosClient() {
                       value={formData.company}
                       onChange={(e) => setFormData((prev) => ({ ...prev, company: e.target.value }))}
                       placeholder="ex: Nome da Empresa, S.A."
-                      className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition"
+                      className="w-full min-h-[44px] px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition"
                     />
                   </div>
 
@@ -678,7 +679,7 @@ export default function EventosClient() {
                       value={formData.notes}
                       onChange={(e) => setFormData((prev) => ({ ...prev, notes: e.target.value }))}
                       placeholder="Indique necessidades especiais, tópicos de interesse..."
-                      className="w-full px-4 py-2.5 text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition resize-none"
+                      className="w-full px-4 py-2.5 text-base lg:text-sm border border-slate-300 focus:border-red-600 focus:outline-none transition resize-none"
                     />
                   </div>
 

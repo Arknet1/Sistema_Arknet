@@ -560,7 +560,7 @@ export function ServiceQuoteCalculator() {
                     <select
                       value={storageDays}
                       onChange={(e) => setStorageDays(Number(e.target.value))}
-                      className="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded text-xs text-white focus:border-primary focus:outline-none"
+                      className="w-full min-h-[44px] px-4 py-2.5 bg-slate-950 border border-slate-800 rounded text-base lg:text-xs text-white focus:border-primary focus:outline-none"
                     >
                       <option value="15">15 Dias de Armazenamento</option>
                       <option value="30">30 Dias (Padrão Recomendado)</option>
@@ -575,7 +575,7 @@ export function ServiceQuoteCalculator() {
                     <select
                       value={accessControlDoors}
                       onChange={(e) => setAccessControlDoors(Number(e.target.value))}
-                      className="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded text-xs text-white focus:border-primary focus:outline-none"
+                      className="w-full min-h-[44px] px-4 py-2.5 bg-slate-950 border border-slate-800 rounded text-base lg:text-xs text-white focus:border-primary focus:outline-none"
                     >
                       <option value="0">Nenhuma</option>
                       <option value="1">1 Porta Principal</option>
@@ -727,14 +727,14 @@ export function ServiceQuoteCalculator() {
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="O seu Nome *"
-                      className="w-full px-3 py-2 border border-slate-300 rounded focus:border-primary focus:outline-none"
+                      className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded text-base lg:text-xs focus:border-primary focus:outline-none"
                     />
                     <input
                       type="text"
                       value={clientCompany}
                       onChange={(e) => setClientCompany(e.target.value)}
                       placeholder="Empresa / Organização"
-                      className="w-full px-3 py-2 border border-slate-300 rounded focus:border-primary focus:outline-none"
+                      className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded text-base lg:text-xs focus:border-primary focus:outline-none"
                     />
                   </div>
 
@@ -745,7 +745,7 @@ export function ServiceQuoteCalculator() {
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       placeholder="Email de Contacto *"
-                      className="w-full px-3 py-2 border border-slate-300 rounded focus:border-primary focus:outline-none"
+                      className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded text-base lg:text-xs focus:border-primary focus:outline-none"
                     />
                     <input
                       type="tel"
@@ -753,7 +753,7 @@ export function ServiceQuoteCalculator() {
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
                       placeholder="Telefone / WhatsApp *"
-                      className="w-full px-3 py-2 border border-slate-300 rounded focus:border-primary focus:outline-none font-mono"
+                      className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded text-base lg:text-xs focus:border-primary focus:outline-none font-mono"
                     />
                   </div>
                 </div>

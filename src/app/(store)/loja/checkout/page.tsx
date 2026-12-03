@@ -147,7 +147,7 @@ function CheckoutContent() {
       <main className="min-h-screen py-8 sm:py-10 bg-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           
-          <div className="bg-white border border-slate-200 shadow-2xl p-8 sm:p-12 overflow-hidden">
+          <div className="bg-white border border-slate-200 shadow-2xl p-5 sm:p-10 md:p-12 overflow-hidden">
             
             {/* Header com Logo & Estado do Pedido */}
             <div className="flex flex-col sm:flex-row justify-between items-start border-b border-slate-200 pb-8 gap-6">
@@ -190,12 +190,12 @@ function CheckoutContent() {
             </div>
 
             {/* Banner de Instrução Principal: Pagamento via WhatsApp */}
-            <div className="my-8 bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/60 border-2 border-emerald-500/40 p-6 sm:p-8 rounded-lg shadow-sm">
-              <div className="flex items-start gap-4">
+            <div className="my-8 bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/60 border-2 border-emerald-500/40 p-4 sm:p-8 rounded-lg shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
                   <MessageCircle className="h-7 w-7" />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-200/80 px-2.5 py-0.5 rounded inline-block mb-1.5">
                     Assistente Automático de Pagamentos
                   </span>
@@ -385,18 +385,18 @@ function CheckoutContent() {
                 <CreditCard className="h-4 w-4" />
                 Coordenadas Bancárias Oficiais para Transferência / MCX Express (Grupo ARKNET):
               </h4>
-              <div className="grid sm:grid-cols-3 gap-3 font-mono text-[11px] mt-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-[11px] mt-3">
                 <div className="p-2.5 bg-white border border-blue-100 rounded">
                   <p className="font-bold text-slate-900">Banco BAI</p>
-                  <p className="text-slate-600 select-all">IBAN: AO06 0040 0000 1234 5678 9012 3</p>
+                  <p className="text-slate-600 select-all break-all">IBAN: AO06 0040 0000 1234 5678 9012 3</p>
                 </div>
                 <div className="p-2.5 bg-white border border-blue-100 rounded">
                   <p className="font-bold text-slate-900">Banco BFA</p>
-                  <p className="text-slate-600 select-all">IBAN: AO06 0006 0000 9876 5432 1098 7</p>
+                  <p className="text-slate-600 select-all break-all">IBAN: AO06 0006 0000 9876 5432 1098 7</p>
                 </div>
                 <div className="p-2.5 bg-white border border-blue-100 rounded">
                   <p className="font-bold text-slate-900">Banco BIC</p>
-                  <p className="text-slate-600 select-all">IBAN: AO06 0051 0000 5544 3322 1100 9</p>
+                  <p className="text-slate-600 select-all break-all">IBAN: AO06 0051 0000 5544 3322 1100 9</p>
                 </div>
               </div>
               <p className="text-[11px] text-blue-800 mt-2">
@@ -410,23 +410,23 @@ function CheckoutContent() {
                 href={`https://wa.me/244935208449?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition rounded shadow-md"
+                className="w-full sm:w-auto justify-center px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition rounded shadow-md"
               >
-                <MessageCircle className="h-4 w-4" />
-                Finalizar no WhatsApp (+244 935 208 449)
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span>Finalizar no WhatsApp (+244 935 208 449)</span>
               </a>
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2 w-full sm:w-auto">
                 <Link
                   href="/cliente/perfil"
-                  className="px-5 py-3.5 bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition shadow-md rounded"
+                  className="flex-1 sm:flex-initial justify-center px-5 py-3.5 bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition shadow-md rounded"
                 >
-                  <UserCheck className="h-4 w-4" />
-                  Acompanhar no Meu Perfil
+                  <UserCheck className="h-4 w-4 shrink-0" />
+                  <span>Acompanhar no Meu Perfil</span>
                 </Link>
                 <Link
                   href="/loja"
-                  className="px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition rounded"
+                  className="flex-1 sm:flex-initial text-center px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition rounded"
                 >
                   Voltar à Loja
                 </Link>
@@ -539,7 +539,7 @@ function CheckoutContent() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Nome do cliente ou gestor"
-                      className="w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none"
+                      className="w-full px-3.5 py-3 sm:py-2.5 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none"
                     />
                   </div>
 
@@ -553,7 +553,7 @@ function CheckoutContent() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="email@empresa.co.ao"
-                      className="w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                      className="w-full px-3.5 py-3 sm:py-2.5 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none font-mono"
                     />
                   </div>
 
@@ -567,7 +567,7 @@ function CheckoutContent() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+244 923 000 000"
-                      className="w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                      className="w-full px-3.5 py-3 sm:py-2.5 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none font-mono"
                     />
                   </div>
 
@@ -580,7 +580,7 @@ function CheckoutContent() {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Nome da Empresa Lda"
-                      className="w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none"
+                      className="w-full px-3.5 py-3 sm:py-2.5 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none"
                     />
                   </div>
 
@@ -593,7 +593,7 @@ function CheckoutContent() {
                       value={formData.nif}
                       onChange={(e) => setFormData({ ...formData, nif: e.target.value })}
                       placeholder="5400000000"
-                      className="w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                      className="w-full px-3.5 py-3 sm:py-2.5 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none font-mono"
                     />
                   </div>
 
@@ -607,7 +607,7 @@ function CheckoutContent() {
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       placeholder="Luanda"
-                      className="w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none"
+                      className="w-full px-3.5 py-3 sm:py-2.5 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none"
                     />
                   </div>
                 </div>

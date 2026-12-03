@@ -74,7 +74,7 @@ export default function LojaMegaMenu({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 top-[118px] sm:top-[128px] bg-slate-900/20 backdrop-blur-xs z-30"
+            className="fixed inset-0 top-[114px] sm:top-[128px] bg-slate-900/20 backdrop-blur-xs z-30"
             aria-hidden="true"
           />
 
@@ -85,7 +85,7 @@ export default function LojaMegaMenu({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute left-0 right-0 top-full bg-white border-b border-slate-200/90 shadow-2xl z-40 overflow-hidden"
+            className="absolute left-0 right-0 top-full bg-white border-b border-slate-200/90 shadow-2xl z-40 max-h-[calc(100dvh-114px)] sm:max-h-[calc(100dvh-128px)] overflow-y-auto"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
@@ -96,8 +96,9 @@ export default function LojaMegaMenu({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
                   title="Fechar menu"
+                  aria-label="Fechar menu"
                 >
                   <X className="h-4 w-4" />
                 </button>

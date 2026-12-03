@@ -69,7 +69,7 @@ export default function LojaCategoryCarousel({
       <button
         type="button"
         onClick={scrollPrev}
-        className="p-1 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition shrink-0 z-10"
+        className="min-w-[36px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition shrink-0 z-10"
         aria-label="Categoria anterior"
       >
         <ChevronLeft className="h-4 w-4" />
@@ -85,7 +85,7 @@ export default function LojaCategoryCarousel({
               <div key={cat.id || cat.name} className="shrink-0">
                 <Link
                   href={`/loja?categoria=${encodeURIComponent(cat.name)}`}
-                  className={`inline-block whitespace-nowrap px-3 sm:px-4 py-2.5 text-xs sm:text-[13px] font-medium transition-colors ${
+                  className={`inline-flex items-center min-h-[44px] whitespace-nowrap px-3 sm:px-4 py-2 text-xs sm:text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'text-primary font-bold border-b-2 border-primary'
                       : 'text-slate-700 hover:text-primary'
@@ -103,7 +103,7 @@ export default function LojaCategoryCarousel({
       <button
         type="button"
         onClick={scrollNext}
-        className="p-1 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition shrink-0 z-10"
+        className="min-w-[36px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition shrink-0 z-10"
         aria-label="Categoria seguinte"
       >
         <ChevronRight className="h-4 w-4" />

@@ -158,15 +158,19 @@ export default function GlobeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
     const getSize = () => {
-      if (window.innerWidth < 480) return Math.min(window.innerWidth - 32, 260)
-      if (window.innerWidth < 768) return Math.min(window.innerWidth - 40, 340)
-      return 660
+      const parentW = canvas.parentElement?.clientWidth || window.innerWidth - 32
+      const isShortLandscape = window.innerHeight < 500 && window.innerWidth < 1024
+      if (isShortLandscape) return Math.max(180, Math.min(parentW, 240))
+      if (window.innerWidth < 480) return Math.max(200, Math.min(parentW, 260))
+      if (window.innerWidth < 1024) return Math.max(240, Math.min(parentW, 340))
+      return Math.max(320, Math.min(parentW, 640))
     }
 
     let SIZE = getSize()
 
     const resizeCanvas = () => {
-      SIZE = getSize()
+      const nextSize = getSize()
+      SIZE = nextSize
 
       canvas.width = SIZE * dpr
       canvas.height = SIZE * dpr
@@ -179,6 +183,11 @@ export default function GlobeCanvas() {
     }
 
     resizeCanvas()
+
+    const ro = typeof ResizeObserver !== "undefined" && canvas.parentElement
+      ? new ResizeObserver(() => resizeCanvas())
+      : null
+    if (ro && canvas.parentElement) ro.observe(canvas.parentElement)
 
     const clampX = (v: number) => Math.max(-1.1, Math.min(1.1, v))
 
@@ -573,6 +582,7 @@ export default function GlobeCanvas() {
       window.removeEventListener("touchend", onTouchEnd)
 
       window.removeEventListener("resize", resizeCanvas)
+      ro?.disconnect()
     }
 
     const tick = (t: number) => {
@@ -659,7 +669,7 @@ export default function GlobeCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      className="block w-full max-w-[260px] sm:max-w-[340px] md:max-w-[660px] h-auto cursor-grab active:cursor-grabbing touch-pan-y select-none"
+      className="block max-w-full aspect-square h-auto cursor-grab active:cursor-grabbing touch-pan-y select-none"
     />
   )
 }

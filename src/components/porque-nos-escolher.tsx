@@ -51,7 +51,7 @@ export default function PorqueNosEscolher() {
                   hidden: { y: "100%" },
                   show: { y: 0, transition: { duration: 0.8, ease: EASE_OUT_EXPO } },
                 }}
-                className="text-4xl md:text-5xl font-extrabold text-white leading-[1.1] max-w-lg"
+                className="text-[clamp(1.75rem,4vw,3rem)] font-extrabold text-white leading-[1.1] max-w-lg"
               >
                 O seu parceiro<br />estratégico em<br />tecnologia
               </motion.h2>
@@ -108,7 +108,7 @@ export default function PorqueNosEscolher() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="mt-16 border border-white/10 p-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8"
+          className="mt-16 border border-white/10 p-6 sm:p-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8"
         >
           <div>
             <p className="text-secondary text-xs font-bold uppercase tracking-[0.2em] mb-3">Pronto para começar?</p>
@@ -119,20 +119,20 @@ export default function PorqueNosEscolher() {
               A nossa equipa responde em menos de 24 horas com uma proposta personalizada.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 shrink-0">
-            <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }} className="inline-flex">
+          <div className="flex flex-wrap gap-3 sm:gap-4 w-full md:w-auto shrink-0">
+            <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }} className="inline-flex w-full sm:w-auto">
               <Link
                 href="#contacto"
-                className="inline-flex items-center gap-2 bg-secondary px-8 py-4 text-sm font-semibold text-white hover:bg-secondary/90 transition shadow-lg shadow-secondary/20"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-secondary px-6 sm:px-8 py-4 text-sm font-semibold text-white hover:bg-secondary/90 transition shadow-lg shadow-secondary/20"
               >
                 Solicitar Proposta
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
-            <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }} className="inline-flex">
+            <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }} className="inline-flex w-full sm:w-auto">
               <Link
                 href="/loja"
-                className="inline-flex items-center gap-2 border border-white/15 px-8 py-4 text-sm font-semibold text-white hover:border-white/30 hover:bg-white/5 transition"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-white/15 px-6 sm:px-8 py-4 text-sm font-semibold text-white hover:border-white/30 hover:bg-white/5 transition"
               >
                 Ver Loja
               </Link>

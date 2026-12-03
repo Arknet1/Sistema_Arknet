@@ -148,12 +148,12 @@ export default function Footer() {
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="O seu email"
                   aria-label="Endereço de email para subscrição de newsletter"
-                  className="w-full sm:w-72 bg-white/5 border border-white/10 px-4 py-3 text-base sm:text-sm text-white placeholder:text-slate-500 outline-none focus:border-primary transition min-h-[44px]"
+                  className="w-full sm:w-72 bg-white/5 border border-white/10 px-4 py-3 text-base lg:text-sm text-white placeholder:text-slate-500 outline-none focus:border-primary transition min-h-[44px]"
                 />
                 <button
                   type="submit"
                   disabled={isSubscribing}
-                  className="w-full sm:w-auto bg-secondary px-5 py-3 text-base sm:text-sm font-semibold text-white hover:bg-secondary/90 transition flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 min-h-[44px]"
+                  className="w-full sm:w-auto bg-secondary px-5 py-3 text-base lg:text-sm font-semibold text-white hover:bg-secondary/90 transition flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 min-h-[44px]"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   Subscrever
@@ -240,39 +240,39 @@ export default function Footer() {
               Empresa
             </span>
 
-            <ul className="mt-6 space-y-3.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               <li>
-                <Link href="/empresa" className="hover:text-white transition">
+                <Link href="/empresa" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-white transition">
                   Sobre Nós
                 </Link>
               </li>
               <li>
-                <Link href="/projetos" className="hover:text-white transition">
+                <Link href="/projetos" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-white transition">
                   Projetos & Portfólio
                 </Link>
               </li>
               <li>
-                <Link href="/loja" className="hover:text-white transition">
+                <Link href="/loja" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-white transition">
                   Loja em linha
                 </Link>
               </li>
               <li>
-                <Link href="/eventos" className="hover:text-white transition">
+                <Link href="/eventos" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-white transition">
                   Eventos
                 </Link>
               </li>
               <li>
-                <Link href={resolveHref("#contacto")} className="hover:text-white transition">
+                <Link href={resolveHref("#contacto")} className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-white transition">
                   Solicitar Cotação
                 </Link>
               </li>
               <li>
-                <Link href="/reclamacoes" className="hover:text-white transition">
+                <Link href="/reclamacoes" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-white transition">
                   Reclamações & Informações
                 </Link>
               </li>
               <li>
-                <Link href="/privacidade" className="hover:text-white transition text-xs text-slate-500">
+                <Link href="/privacidade" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-white transition text-xs text-slate-500">
                   Política de Privacidade
                 </Link>
               </li>
@@ -290,12 +290,12 @@ export default function Footer() {
               Serviços
             </span>
 
-            <ul className="mt-6 space-y-3.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm">
               {mockServices.slice(0, 5).map((service) => (
                 <li key={service.id}>
                   <Link
                     href={`/servicos/${service.slug}`}
-                    className="hover:text-white transition flex items-center gap-2 group"
+                    className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 hover:text-white transition flex items-center gap-2 group"
                   >
                     <span className="text-primary group-hover:translate-x-1 transition-transform inline-block">
                       ›
@@ -318,14 +318,14 @@ export default function Footer() {
               Contacto
             </span>
 
-            <ul className="mt-6 space-y-4 text-sm">
+            <ul className="mt-4 space-y-2 text-sm">
               {/* Phones */}
               {phones.map((phone) => (
                 <li key={phone} className="flex items-center gap-3">
                   <Phone className="h-4 w-4 text-primary shrink-0" />
                   <a
                     href={`tel:${phone.replace(/\s+/g, "")}`}
-                    className="hover:text-white transition [overflow-wrap:anywhere] py-1"
+                    className="min-h-[44px] sm:min-h-0 flex items-center hover:text-white transition [overflow-wrap:anywhere] py-2 sm:py-1"
                   >
                     {phone}
                   </a>
@@ -338,7 +338,7 @@ export default function Footer() {
                   <Mail className="h-4 w-4 text-primary shrink-0" />
                   <a
                     href={`mailto:${email}`}
-                    className="hover:text-white transition [overflow-wrap:anywhere] break-all py-1 min-w-0"
+                    className="min-h-[44px] sm:min-h-0 flex items-center hover:text-white transition [overflow-wrap:anywhere] break-all py-2 sm:py-1 min-w-0"
                   >
                     {email}
                   </a>
@@ -346,7 +346,7 @@ export default function Footer() {
               ))}
 
               {/* Address */}
-              <li className="flex items-start gap-3">
+              <li className="flex items-start gap-3 py-1">
                 <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <span className="text-slate-400 [overflow-wrap:anywhere]">{address}</span>
               </li>
@@ -359,7 +359,7 @@ export default function Footer() {
                     href={settings.whatsappChannelUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-green-400 transition [overflow-wrap:anywhere] py-1"
+                    className="min-h-[44px] sm:min-h-0 flex items-center hover:text-green-400 transition [overflow-wrap:anywhere] py-2 sm:py-1"
                   >
                     Canal ARKNET Oficial no WhatsApp
                   </a>

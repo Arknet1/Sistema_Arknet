@@ -87,11 +87,11 @@ export default function ClienteRegistoPage() {
   }
 
   return (
-    <main className="min-h-screen pt-24 pb-16 bg-slate-900 flex items-center justify-center px-4 sm:px-6">
+    <main className="min-h-dvh pt-24 pb-16 bg-slate-900 flex items-center justify-center px-4 sm:px-6">
       <div className="w-full max-w-xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
         
         {/* Header */}
-        <div className="bg-slate-950 px-8 py-8 text-white text-center relative overflow-hidden">
+        <div className="bg-slate-950 px-5 sm:px-8 py-7 sm:py-8 text-white text-center relative overflow-hidden">
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-primary/20 rounded-full blur-2xl pointer-events-none" />
           
           <Link href="/" className="inline-block mb-3">
@@ -116,7 +116,7 @@ export default function ClienteRegistoPage() {
         </div>
 
         {/* Form */}
-        <div className="p-8">
+        <div className="p-5 sm:p-8">
           {errorMessage && (
             <div className="mb-6 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold rounded flex items-center gap-2.5">
               <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
@@ -136,7 +136,7 @@ export default function ClienteRegistoPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="ex: João Miguel Silva"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none"
                 />
               </div>
 
@@ -150,7 +150,7 @@ export default function ClienteRegistoPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="cliente@empresa.co.ao"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
                 />
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function ClienteRegistoPage() {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="+244 923 000 000"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
                 />
               </div>
 
@@ -179,7 +179,7 @@ export default function ClienteRegistoPage() {
                   value={formData.company}
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                   placeholder="ex: Empresa Lda ou Particular"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none"
                 />
               </div>
             </div>
@@ -194,7 +194,7 @@ export default function ClienteRegistoPage() {
                   value={formData.nif}
                   onChange={(e) => setFormData({ ...formData, nif: e.target.value })}
                   placeholder="5400000000"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
                 />
               </div>
 
@@ -207,7 +207,7 @@ export default function ClienteRegistoPage() {
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                   placeholder="Luanda"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none"
                 />
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function ClienteRegistoPage() {
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   placeholder="Mínimo 6 caracteres"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
                 />
               </div>
 
@@ -250,7 +250,7 @@ export default function ClienteRegistoPage() {
                   value={formData.confirmPassword}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                   placeholder="Repita a palavra-passe"
-                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base lg:text-sm bg-slate-50 border border-slate-300 text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono"
                 />
               </div>
             </div>

@@ -124,7 +124,7 @@ export default function ProjetosPublicationClient() {
                   <span>Portfólio de Engenharia &amp; Atividades no Terreno</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1] uppercase">
+                <h1 className="text-[clamp(1.75rem,5.5vw,3.75rem)] font-black tracking-tight text-white leading-[1.1] uppercase break-words">
                   Projetos &amp; <span className="text-primary">Atividades</span> Técnicas
                 </h1>
 
@@ -156,43 +156,43 @@ export default function ProjetosPublicationClient() {
             </div>
 
             {/* 2. BARRA DE MÉTRICAS DE IMPACTO DA ARKNET */}
-            <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 p-5 sm:p-6 bg-slate-900/90 border border-slate-800 rounded-2xl backdrop-blur-xl shadow-2xl">
+            <div className="mt-14 grid grid-cols-1 min-[440px]:grid-cols-2 md:grid-cols-4 gap-4 p-4 sm:p-6 bg-slate-900/90 border border-slate-800 rounded-2xl backdrop-blur-xl shadow-2xl">
               
-              <div className="flex items-center gap-3.5 p-2">
+              <div className="flex items-center gap-3.5 p-2 border-b min-[440px]:border-b-0 border-slate-800/80">
                 <div className="p-3 bg-primary/20 text-primary rounded-xl shrink-0">
                   <Award className="h-6 w-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-2xl sm:text-3xl font-black text-white font-mono">+50</p>
                   <p className="text-xs text-slate-400 font-medium">Projetos Implementados</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 p-2 border-l border-slate-800/80">
+              <div className="flex items-center gap-3.5 p-2 border-b min-[440px]:border-b-0 md:border-l border-slate-800/80">
                 <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl shrink-0">
                   <MapPin className="h-6 w-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-2xl sm:text-3xl font-black text-white font-mono">18</p>
                   <p className="text-xs text-slate-400 font-medium">Províncias com Atuação</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 p-2 border-t md:border-t-0 md:border-l border-slate-800/80">
+              <div className="flex items-center gap-3.5 p-2 border-b min-[440px]:border-b-0 md:border-l border-slate-800/80">
                 <div className="p-3 bg-blue-500/20 text-blue-400 rounded-xl shrink-0">
                   <TrendingUp className="h-6 w-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-2xl sm:text-3xl font-black text-white font-mono">99.9%</p>
                   <p className="text-xs text-slate-400 font-medium">SLA de Disponibilidade</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 p-2 border-t md:border-t-0 border-l border-slate-800/80">
+              <div className="flex items-center gap-3.5 p-2 md:border-l border-slate-800/80">
                 <div className="p-3 bg-amber-500/20 text-amber-400 rounded-xl shrink-0">
                   <Users className="h-6 w-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-2xl sm:text-3xl font-black text-white font-mono">+120</p>
                   <p className="text-xs text-slate-400 font-medium">Clientes Corporativos</p>
                 </div>
@@ -463,7 +463,7 @@ export default function ProjetosPublicationClient() {
                       value={newsletterEmail}
                       onChange={(e) => setNewsletterEmail(e.target.value)}
                       placeholder="seu.email@empresa.co.ao"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition"
+                      className="w-full pl-10 pr-4 py-3 min-h-[44px] bg-slate-950 border border-slate-700 rounded-xl text-base lg:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-primary transition"
                     />
                   </div>
                   <button
@@ -485,11 +485,12 @@ export default function ProjetosPublicationClient() {
       {/* MODAL EDITORIAL DE LEITURA DO ARTIGO / NOTÍCIA (SEM BOTÃO DE VENDAS OU SOLICITAÇÃO) */}
       {selectedActivity && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-3xl bg-slate-900 border border-slate-800 text-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="relative w-full max-w-3xl bg-slate-900 border border-slate-800 text-white rounded-3xl overflow-hidden shadow-2xl max-h-[90dvh] flex flex-col">
             <button
               onClick={() => setSelectedActivity(null)}
-              className="absolute top-4 right-4 p-2 rounded-full bg-slate-950/80 hover:bg-slate-800 text-white transition z-10 cursor-pointer"
+              className="absolute top-3 right-3 min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-full bg-slate-950/80 hover:bg-slate-800 text-white transition z-10 cursor-pointer"
               title="Fechar artigo"
+              aria-label="Fechar artigo"
             >
               <X className="h-5 w-5" />
             </button>

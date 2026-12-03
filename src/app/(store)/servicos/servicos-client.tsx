@@ -152,7 +152,7 @@ export default function ServicosListingClient() {
               <Sparkles className="h-3.5 w-3.5" />
               Soluções Tecnológicas ARKNET
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(1.75rem,5.5vw,3.75rem)] font-black text-white leading-[1.1] tracking-tight break-words">
               Soluções completas para o seu negócio
             </h1>
             <p className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed">
@@ -174,7 +174,7 @@ export default function ServicosListingClient() {
             initial="hidden"
             animate="show"
             variants={containerVariants}
-            className="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-4"
+            className="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"
           >
             {trustMetrics.map((item, idx) => {
               const MetricIcon = item.icon
@@ -220,7 +220,7 @@ export default function ServicosListingClient() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-200 cursor-pointer ${activeCategory === cat
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-200 cursor-pointer ${activeCategory === cat
                   ? 'bg-primary text-white shadow-md shadow-primary/20'
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 hover:text-slate-900'
                 }`}
@@ -247,7 +247,7 @@ export default function ServicosListingClient() {
               <motion.article
                 key={service.id}
                 variants={itemVariants}
-                className="group bg-white border border-slate-200 hover:border-primary/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-8 relative overflow-hidden rounded-2xl h-full"
+                className="group bg-white border border-slate-200 hover:border-primary/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-5 sm:p-8 relative overflow-hidden rounded-2xl h-full"
               >
                 {/* Top Accent Hover */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />

@@ -133,22 +133,22 @@ export default function ReclamacoesClient() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-slate-50 px-4 pt-28 pb-12 sm:px-6 sm:pt-32 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-8">
         
         {/* Navigation back */}
-        <nav className="flex items-center justify-between border-b border-slate-200 pb-4">
+        <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition"
+            className="min-h-[44px] inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Voltar ao Início
           </Link>
 
           <Link
-            href="/contactos"
-            className="text-xs font-bold text-slate-500 hover:text-primary transition"
+            href="/#contacto"
+            className="min-h-[44px] inline-flex items-center text-xs font-bold text-slate-500 hover:text-primary transition"
           >
             Outros Canais de Contacto
           </Link>
@@ -262,7 +262,7 @@ export default function ReclamacoesClient() {
                 id="ticket-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as TicketCategory)}
-                className="w-full border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full min-h-[44px] border border-slate-300 bg-white px-3 py-2.5 text-base lg:text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
                 {(Object.keys(TICKET_CATEGORY_CONFIG) as TicketCategory[]).map((categoryKey) => (
                   <option key={categoryKey} value={categoryKey}>{TICKET_CATEGORY_CONFIG[categoryKey].label}</option>
@@ -289,7 +289,7 @@ export default function ReclamacoesClient() {
                     placeholder="Ex: Domingas Mário"
                     minLength={3}
                     maxLength={120}
-                    className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full min-h-[44px] rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-base lg:text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
@@ -306,7 +306,7 @@ export default function ReclamacoesClient() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Ex: domingas@empresa.ao"
                     maxLength={150}
-                    className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full min-h-[44px] rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-base lg:text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
@@ -322,7 +322,7 @@ export default function ReclamacoesClient() {
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Ex: +244 923 000 111"
                     maxLength={30}
-                    className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full min-h-[44px] rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-base lg:text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
@@ -338,7 +338,7 @@ export default function ReclamacoesClient() {
                     onChange={(e) => setOrderNumber(e.target.value)}
                     placeholder="Ex: PED-2026-0042"
                     maxLength={50}
-                    className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full min-h-[44px] rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-base lg:text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>
@@ -362,7 +362,7 @@ export default function ReclamacoesClient() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Ex: Dúvida sobre instalação de switch ou Atraso na entrega"
-                  className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full min-h-[44px] rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-base lg:text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
 
@@ -385,7 +385,7 @@ export default function ReclamacoesClient() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Descreva a sua situação de forma clara, indicando modelos, datas, referências ou detalhes relevantes..."
-                  className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-base lg:text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             </div>

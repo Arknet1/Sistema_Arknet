@@ -105,7 +105,7 @@ export default function EmpresaClient() {
               <Building2 className="h-3.5 w-3.5" />
               Institucional ARKNET
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(1.75rem,5.5vw,3.75rem)] font-black text-white leading-[1.1] tracking-tight break-words">
               Inovação, conectividade e transformação digital
             </h1>
             <p className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed">
@@ -141,7 +141,7 @@ export default function EmpresaClient() {
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3, ease: EASE_OUT_EXPO }}
                 viewport={{ once: true }}
-                className="absolute -bottom-6 -right-6 bg-primary text-white p-6 shadow-2xl hidden sm:block"
+                className="absolute bottom-3 right-3 md:-bottom-6 md:-right-6 bg-primary text-white p-5 sm:p-6 shadow-2xl hidden sm:block"
               >
                 <p className="text-4xl font-black">10+</p>
                 <p className="text-xs font-medium text-white/80 uppercase tracking-wider mt-1">
@@ -169,7 +169,7 @@ export default function EmpresaClient() {
               </motion.p>
 
               {/* Badges Grid */}
-              <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4 pt-4">
+              <motion.div variants={itemVariants} className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-4 pt-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-primary/10 text-primary rounded">
                     <ShieldCheck className="h-5 w-5" />
@@ -212,15 +212,15 @@ export default function EmpresaClient() {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             variants={containerVariants}
-            className="mt-20 grid grid-cols-2 md:grid-cols-4 bg-slate-900 text-white divide-y md:divide-y-0 md:divide-x divide-slate-800 overflow-hidden shadow-xl"
+            className="mt-16 sm:mt-20 grid grid-cols-2 md:grid-cols-4 bg-slate-900 text-white overflow-hidden shadow-xl"
           >
             {metrics.map((metric, idx) => (
               <motion.div
                 variants={itemVariants}
                 key={idx}
-                className="p-8 text-center group hover:bg-primary transition-all duration-300"
+                className="p-4 sm:p-8 text-center group hover:bg-primary transition-all duration-300 border-slate-800 border-b md:border-b-0 odd:border-r md:border-r md:last:border-r-0 [&:nth-last-child(-n+2)]:border-b-0"
               >
-                <p className="text-4xl sm:text-5xl font-black text-white">
+                <p className="text-3xl sm:text-5xl font-black text-white">
                   <CountUp to={metric.to} suffix={metric.suffix} duration={1.8 + idx * 0.15} />
                 </p>
                 <p className="mt-2 text-xs sm:text-sm text-slate-400 group-hover:text-white/90 font-medium">

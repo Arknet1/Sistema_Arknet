@@ -409,7 +409,7 @@ function UnifiedLoginForm() {
   }
 
   return (
-    <main className="min-h-screen pt-24 sm:pt-28 pb-12 sm:pb-16 bg-slate-900 flex flex-col items-center justify-center px-3 sm:px-6 overflow-x-hidden">
+    <main className="min-h-dvh pt-24 sm:pt-28 pb-12 sm:pb-16 bg-slate-900 flex flex-col items-center justify-center px-3 sm:px-6 overflow-x-hidden">
       <div
         className={`w-full ${
           activeTab === 'registo' ? 'max-w-2xl' : 'max-w-lg'
@@ -597,7 +597,7 @@ function UnifiedLoginForm() {
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="ex: cliente@empresa.co.ao"
-                    className="w-full pl-10 pr-4 py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-primary focus:outline-none transition shadow-2xs"
+                    className="w-full pl-10 pr-4 py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-primary focus:outline-none transition shadow-2xs"
                   />
                 </div>
               </div>
@@ -613,7 +613,7 @@ function UnifiedLoginForm() {
                       setActiveTab('recuperar')
                       setRecoveryEmail(loginEmail)
                     }}
-                    className="text-[11px] text-primary hover:underline font-semibold"
+                    className="text-[11px] text-primary hover:underline font-semibold py-2 inline-flex items-center"
                   >
                     Esqueceu a palavra-passe?
                   </button>
@@ -626,12 +626,13 @@ function UnifiedLoginForm() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-10 py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono transition shadow-2xs"
+                    className="w-full pl-10 pr-11 py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono transition shadow-2xs"
                   />
                   <button
                     type="button"
                     onClick={() => setShowLoginPassword(!showLoginPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
+                    className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-700"
+                    aria-label="Mostrar ou ocultar palavra-passe"
                   >
                     {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -676,7 +677,7 @@ function UnifiedLoginForm() {
                     value={regData.name}
                     onChange={(e) => setRegData({ ...regData, name: e.target.value })}
                     placeholder="João Miguel Silva"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none transition shadow-2xs"
                   />
                 </div>
 
@@ -690,7 +691,7 @@ function UnifiedLoginForm() {
                     value={regData.email}
                     onChange={(e) => setRegData({ ...regData, email: e.target.value })}
                     placeholder="cliente@empresa.co.ao"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
                   />
                 </div>
               </div>
@@ -706,7 +707,7 @@ function UnifiedLoginForm() {
                     value={regData.phone}
                     onChange={(e) => setRegData({ ...regData, phone: e.target.value })}
                     placeholder="+244 923 000 000"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
                   />
                 </div>
 
@@ -719,7 +720,7 @@ function UnifiedLoginForm() {
                     value={regData.company}
                     onChange={(e) => setRegData({ ...regData, company: e.target.value })}
                     placeholder="Particular ou Empresa Lda"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none transition shadow-2xs"
                   />
                 </div>
               </div>
@@ -734,7 +735,7 @@ function UnifiedLoginForm() {
                     value={regData.nif}
                     onChange={(e) => setRegData({ ...regData, nif: e.target.value })}
                     placeholder="5400000000"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
                   />
                 </div>
 
@@ -747,7 +748,7 @@ function UnifiedLoginForm() {
                     value={regData.city}
                     onChange={(e) => setRegData({ ...regData, city: e.target.value })}
                     placeholder="Luanda"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none transition shadow-2xs"
                   />
                 </div>
               </div>
@@ -786,7 +787,7 @@ function UnifiedLoginForm() {
                     value={regData.password}
                     onChange={(e) => setRegData({ ...regData, password: e.target.value })}
                     placeholder="Mín. 8 caracteres (A-Z, a-z, 0-9, !@#)"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
                   />
                 </div>
 
@@ -800,7 +801,7 @@ function UnifiedLoginForm() {
                     value={regData.confirmPassword}
                     onChange={(e) => setRegData({ ...regData, confirmPassword: e.target.value })}
                     placeholder="Repita a palavra-passe"
-                    className="w-full px-3.5 py-2.5 sm:py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
+                    className="w-full px-3.5 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-secondary focus:outline-none font-mono transition shadow-2xs"
                   />
                 </div>
               </div>
@@ -903,7 +904,7 @@ function UnifiedLoginForm() {
                         value={recoveryEmail}
                         onChange={(e) => setRecoveryEmail(e.target.value)}
                         placeholder="seu.email@exemplo.com"
-                        className="w-full pl-10 pr-4 py-3 text-base sm:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono transition shadow-2xs"
+                        className="w-full pl-10 pr-4 py-3 text-base lg:text-sm min-h-[44px] bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-primary focus:outline-none font-mono transition shadow-2xs"
                       />
                     </div>
                   </div>
@@ -1046,12 +1047,13 @@ function UnifiedLoginForm() {
                         value={recoveryNewPassword}
                         onChange={(e) => setRecoveryNewPassword(e.target.value)}
                         placeholder="Mínimo 8 caracteres (A-Z, a-z, 0-9, !@#)"
-                        className="w-full pl-10 pr-10 py-2.5 sm:py-3 text-sm border border-slate-300 bg-slate-50 focus:bg-white focus:border-primary focus:outline-none font-mono rounded-lg transition shadow-2xs"
+                        className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] border border-slate-300 bg-slate-50 focus:bg-white focus:border-primary focus:outline-none font-mono rounded-lg transition shadow-2xs"
                       />
                       <button
                         type="button"
                         onClick={() => setShowRecoveryPassword(!showRecoveryPassword)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                        className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600"
+                        aria-label="Mostrar ou ocultar nova palavra-passe"
                       >
                         {showRecoveryPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
@@ -1096,12 +1098,13 @@ function UnifiedLoginForm() {
                         value={recoveryConfirmPassword}
                         onChange={(e) => setRecoveryConfirmPassword(e.target.value)}
                         placeholder="Repita a nova palavra-passe"
-                        className="w-full pl-10 pr-10 py-2.5 sm:py-3 text-sm border border-slate-300 bg-slate-50 focus:bg-white focus:border-primary focus:outline-none font-mono rounded-lg transition shadow-2xs"
+                        className="w-full pl-10 pr-11 py-2.5 sm:py-3 text-base lg:text-sm min-h-[44px] border border-slate-300 bg-slate-50 focus:bg-white focus:border-primary focus:outline-none font-mono rounded-lg transition shadow-2xs"
                       />
                       <button
                         type="button"
                         onClick={() => setShowRecoveryConfirmPassword(!showRecoveryConfirmPassword)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                        className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600"
+                        aria-label="Mostrar ou ocultar confirmação da palavra-passe"
                       >
                         {showRecoveryConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>

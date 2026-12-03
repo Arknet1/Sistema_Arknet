@@ -101,11 +101,11 @@ function QuoteRequestInner({ serviceName }: { serviceName?: string }) {
     setFormState({ name: "", email: "", phone: "", service: "", message: "" })
   }
 
-  const inputClass = "w-full border border-slate-200 bg-white px-4 py-3 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition min-h-[44px]"
+  const inputClass = "w-full border border-slate-200 bg-white px-4 py-3 text-base lg:text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition min-h-[44px]"
 
   return (
-    <section id="contacto" className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="contacto" className="py-20 sm:py-28 bg-white overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Header */}
         <motion.div
@@ -155,14 +155,14 @@ function QuoteRequestInner({ serviceName }: { serviceName?: string }) {
             </div>
 
             {/* Phone block */}
-            <div className="bg-slate-950 text-white p-7 flex-1">
+            <div className="bg-slate-950 text-white p-5 sm:p-7 flex-1">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">Contacto Direto</p>
               <a
                 href={primaryPhone ? `tel:${primaryPhone.replace(/\s+/g, "")}` : "#"}
-                className="flex items-center gap-3 group"
+                className="flex items-center gap-3 group min-h-[44px]"
               >
-                <PhoneCall className="h-7 w-7 text-primary shrink-0" />
-                <span className="text-2xl font-extrabold text-white group-hover:text-primary transition leading-none">
+                <PhoneCall className="h-6 w-6 sm:h-7 sm:w-7 text-primary shrink-0" />
+                <span className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-primary transition leading-none break-all">
                   {primaryPhone || "Sem telefone"}
                 </span>
               </a>
@@ -192,7 +192,7 @@ function QuoteRequestInner({ serviceName }: { serviceName?: string }) {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="lg:col-span-8 bg-slate-50 p-8 md:p-10"
+            className="lg:col-span-8 bg-slate-50 p-5 sm:p-8 md:p-10"
           >
             {submitted ? (
               <motion.div

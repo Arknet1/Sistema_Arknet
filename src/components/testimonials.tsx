@@ -67,14 +67,14 @@ export default function Testimonials() {
         {/* Testimonials auto-scroll marquee */}
         {doubled.length > 0 ? (
           <div className="relative overflow-hidden">
-            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-slate-50 to-transparent pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-slate-50 to-transparent pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-16 md:w-20 z-10 bg-gradient-to-r from-slate-50 to-transparent pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-6 sm:w-16 md:w-20 z-10 bg-gradient-to-l from-slate-50 to-transparent pointer-events-none" />
 
             <div className="flex animate-marquee-slow hover:[animation-play-state:paused] pb-2">
               {doubled.map((item, index) => (
                 <article
                   key={`${item.id}-${index}`}
-                  className="w-[360px] shrink-0 mx-3 bg-white border border-slate-200 p-7 flex flex-col justify-between"
+                  className="w-[min(80vw,360px)] sm:w-[340px] md:w-[360px] shrink-0 mx-2 sm:mx-3 bg-white border border-slate-200 p-5 sm:p-7 flex flex-col justify-between"
                 >
                   <div>
                     <Quote className="h-6 w-6 text-primary shrink-0" />

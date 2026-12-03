@@ -57,7 +57,7 @@ export default function CarrinhoPage() {
 
   return (
     <main className="min-h-screen py-8 sm:py-10 bg-background">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
         <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -101,7 +101,7 @@ export default function CarrinhoPage() {
               return (
                 <div
                   key={itemKey}
-                  className="bg-white border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center gap-5 transition hover:border-slate-300"
+                  className="bg-white border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 transition hover:border-slate-300"
                 >
                   <div className="h-20 w-20 bg-slate-50 shrink-0 overflow-hidden border border-slate-100">
                     {itemImg ? (
@@ -196,7 +196,7 @@ export default function CarrinhoPage() {
 
           {/* Checkout Summary Column */}
           <div className="lg:col-span-4">
-            <div className="bg-white border border-slate-200 p-7 sticky top-24 shadow-sm">
+            <div className="bg-white border border-slate-200 p-5 sm:p-7 sticky top-24 shadow-sm">
               <h2 className="text-base font-bold text-slate-900 uppercase tracking-wider mb-5 pb-3 border-b border-slate-100">
                 Resumo da Compra
               </h2>
@@ -269,7 +269,7 @@ export default function CarrinhoPage() {
 
                   <Link
                     href="/login?tab=registo&redirect=/loja/checkout"
-                    className="w-full inline-block text-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition"
+                    className="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs uppercase tracking-wider transition"
                   >
                     Criar Registo de Cliente
                   </Link>
@@ -278,7 +278,7 @@ export default function CarrinhoPage() {
 
               <button
                 onClick={clearCart}
-                className="mt-4 w-full py-2 text-xs text-slate-400 hover:text-rose-600 transition"
+                className="mt-4 w-full min-h-[44px] py-2 text-xs text-slate-400 hover:text-rose-600 transition"
               >
                 Limpar Todo o Carrinho
               </button>

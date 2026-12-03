@@ -118,19 +118,19 @@ export default function LojaHeader() {
   const activeCategoryParam = searchParams.get('categoria') || ''
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-100 shadow-2xs">
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-100 shadow-2xs pt-[env(safe-area-inset-top)]">
       
       {/* ===================================================================== */}
       {/* LINHA 1: HEADER PRINCIPAL (Estilo Idêntico NCR Angola)                 */}
       {/* ===================================================================== */}
-      <div className="max-w-7xl mx-auto px-2 min-[380px]:px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-1 sm:gap-6">
+      <div className="max-w-7xl mx-auto px-2 min-[380px]:px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-0.5 sm:gap-6">
         
         {/* Esquerda: Menu Hambúrguer Mobile + Logótipo J.Matos */}
         <div className="flex items-center gap-0.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
-            className="lg:hidden min-w-[40px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-primary transition rounded-lg"
+            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-primary transition rounded-lg"
             aria-label="Abrir menu da loja"
           >
             <Menu className="h-6 w-6" />
@@ -141,7 +141,7 @@ export default function LojaHeader() {
             className="inline-flex items-center focus:outline-none"
             aria-label="Loja J.Matos Tecnologia"
           >
-            <div className="relative h-8 sm:h-12 w-20 min-[380px]:w-28 sm:w-44">
+            <div className="relative h-8 sm:h-12 w-16 min-[360px]:w-24 min-[400px]:w-28 sm:w-44">
               <Image
                 src={JMATOS_CONFIG.logo}
                 alt={`${JMATOS_CONFIG.nome}`}
@@ -166,7 +166,7 @@ export default function LojaHeader() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="O que procuras?"
-              className="w-full bg-transparent pl-4 pr-12 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none font-medium"
+              className="w-full h-full bg-transparent pl-4 pr-12 text-base lg:text-sm text-slate-800 placeholder:text-slate-400 outline-none font-medium"
             />
             {searchQuery && (
               <button
@@ -197,7 +197,7 @@ export default function LojaHeader() {
           <button
             type="button"
             onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-            className="md:hidden min-w-[38px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-primary transition"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-primary transition"
             aria-label="Pesquisar produtos"
           >
             <Search className="h-5 w-5" />
@@ -230,7 +230,7 @@ export default function LojaHeader() {
             <button
               type="button"
               onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-              className="min-w-[38px] sm:min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-700 hover:text-primary transition px-1.5 sm:px-2 py-1"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-700 hover:text-primary transition px-1.5 sm:px-2 py-1"
               aria-label={customer ? `Menu de utilizador: ${customer.name}` : 'Iniciar sessão'}
               aria-expanded={userDropdownOpen}
             >
@@ -251,7 +251,7 @@ export default function LojaHeader() {
                     </div>
 
                     <Link
-                      href="/cliente/pedidos"
+                      href="/cliente/perfil?tab=pedidos"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2 px-4 py-2.5 text-xs text-slate-700 hover:bg-slate-50 transition"
                     >
@@ -310,7 +310,7 @@ export default function LojaHeader() {
           {/* Favoritos (Ícone de Coração minimalista) */}
           <Link
             href="/loja/favoritos"
-            className="relative min-w-[38px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-rose-600 transition"
+            className="relative min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-rose-600 transition"
             title="Favoritos"
             aria-label={`Artigos favoritos (${wishlistCount})`}
           >
@@ -326,7 +326,7 @@ export default function LojaHeader() {
           <button
             type="button"
             onClick={() => setMiniCartOpen(true)}
-            className="relative min-w-[38px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-primary transition"
+            className="relative min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 sm:p-2 text-slate-700 hover:text-primary transition"
             title="Carrinho de Compras"
             aria-label={`Carrinho de compras (${itemCount} artigos)`}
           >
@@ -351,7 +351,7 @@ export default function LojaHeader() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="O que procuras?"
-              className="w-full pl-4 pr-10 py-2.5 text-base sm:text-xs bg-transparent outline-none text-slate-800"
+              className="w-full pl-4 pr-12 py-2.5 min-h-[44px] text-base bg-transparent outline-none text-slate-800"
             />
             {searchQuery && (
               <button
@@ -377,7 +377,7 @@ export default function LojaHeader() {
           <button
             type="button"
             onClick={() => setMegaMenuOpen(!megaMenuOpen)}
-            className="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-slate-900 hover:text-primary transition shrink-0 pr-4 sm:pr-6 border-r border-slate-100"
+            className="flex items-center gap-2 min-h-[44px] py-2 text-xs sm:text-[13px] font-bold text-slate-900 hover:text-primary transition shrink-0 pr-3 sm:pr-6 border-r border-slate-100"
           >
             <Menu className="h-4 w-4 text-slate-800" />
             <span className="whitespace-nowrap">Todos os Produtos</span>

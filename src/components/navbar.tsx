@@ -115,9 +115,9 @@ export default function Navbar() {
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs"
+      className="fixed top-0 left-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xs pt-[env(safe-area-inset-top)]"
     >
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
         <Link href="/" className="inline-flex items-center" aria-label="ARKNET Angola, Página Inicial">
           <Image src={icon} alt="ARKNET, Soluções de Telecomunicações e TI em Angola" width={200} height={200} className="h-16 w-auto object-contain" />
         </Link>

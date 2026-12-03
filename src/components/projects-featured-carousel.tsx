@@ -50,11 +50,11 @@ export default function ProjectsFeaturedCarousel({
         <div className="relative overflow-hidden -mx-6 px-6">
           
           {/* Sombras / Sfumato de transição suave nas extremidades */}
-          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-slate-50 to-transparent pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-slate-50 to-transparent pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-20 md:w-28 z-10 bg-gradient-to-r from-slate-50 to-transparent pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-6 sm:w-20 md:w-28 z-10 bg-gradient-to-l from-slate-50 to-transparent pointer-events-none" />
 
           {/* Rotação Contínua Fluida */}
-          <div className="flex animate-marquee-slow hover:[animation-play-state:paused] py-3 gap-6">
+          <div className="flex animate-marquee-slow hover:[animation-play-state:paused] py-3 gap-4 sm:gap-6">
             {infiniteProjects.map((project, idx) => {
               // Teaser curto e instigante para despertar a curiosidade do usuário
               const teaser =
@@ -65,7 +65,7 @@ export default function ProjectsFeaturedCarousel({
               return (
                 <div
                   key={`${project.id || project.slug}-${idx}`}
-                  className="w-[290px] sm:w-[320px] shrink-0 flex flex-col group"
+                  className="w-[min(80vw,320px)] sm:w-[320px] shrink-0 flex flex-col group"
                 >
                   <article className="bg-white border border-slate-200 hover:border-primary/60 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 flex flex-col justify-between h-full">
                     
@@ -102,7 +102,7 @@ export default function ProjectsFeaturedCarousel({
                         </span>
                         <Link
                           href={`/projetos/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-primary text-white text-[11px] font-extrabold uppercase tracking-wider py-1.5 px-3 rounded-lg transition-colors shadow-2xs group/btn"
+                          className="min-h-[40px] inline-flex items-center gap-1.5 bg-slate-900 hover:bg-primary text-white text-[11px] font-extrabold uppercase tracking-wider py-2 px-3 rounded-lg transition-colors shadow-2xs group/btn"
                         >
                           <span>Saber mais</span>
                           <ArrowRight className="h-3 w-3 group-hover/btn:translate-x-0.5 transition-transform" />

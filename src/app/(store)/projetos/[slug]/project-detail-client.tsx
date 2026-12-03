@@ -110,16 +110,16 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
           <div className="relative max-w-5xl mx-auto px-6">
             
             {/* Breadcrumb: Início / Projetos / [Nome do projeto] */}
-            <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6 uppercase tracking-wider">
+            <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-400 mb-6 uppercase tracking-wider">
               <Link href="/" className="hover:text-white transition">
                 Início
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
+              <ChevronRight className="h-3.5 w-3.5 text-slate-600 shrink-0" />
               <Link href="/projetos" className="hover:text-white transition">
                 Projetos &amp; Parcerias
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
-              <span className="text-primary font-bold truncate max-w-xs">{project.title}</span>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-600 shrink-0" />
+              <span className="text-primary font-bold truncate max-w-[220px] sm:max-w-xs min-w-0">{project.title}</span>
             </nav>
 
             <div className="space-y-4">
@@ -155,29 +155,32 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
                     href={`https://api.whatsapp.com/send?text=${shareTitle}%20${currentUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-emerald-600/30 hover:bg-emerald-600 text-emerald-400 hover:text-white rounded-lg transition"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 bg-emerald-600/30 hover:bg-emerald-600 text-emerald-400 hover:text-white rounded-lg transition"
                     title="Partilhar no WhatsApp"
+                    aria-label="Partilhar no WhatsApp"
                   >
-                    <FaWhatsapp className="h-3.5 w-3.5" />
+                    <FaWhatsapp className="h-4 w-4" />
                   </a>
 
                   <a
                     href={`https://www.linkedin.com/sharing/share-offsite/?url=${currentUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-blue-600/30 hover:bg-blue-600 text-blue-400 hover:text-white rounded-lg transition"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 bg-blue-600/30 hover:bg-blue-600 text-blue-400 hover:text-white rounded-lg transition"
                     title="Partilhar no LinkedIn"
+                    aria-label="Partilhar no LinkedIn"
                   >
-                    <FaLinkedin className="h-3.5 w-3.5" />
+                    <FaLinkedin className="h-4 w-4" />
                   </a>
 
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="p-2 bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white rounded-lg transition flex items-center gap-1 text-xs font-bold cursor-pointer"
+                    className="min-w-[44px] min-h-[44px] p-2 bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white rounded-lg transition flex items-center justify-center gap-1 text-xs font-bold cursor-pointer"
                     title="Copiar Link"
+                    aria-label="Copiar Link"
                   >
-                    {copiedLink ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copiedLink ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
                   </button>
                 </div>
 
@@ -212,7 +215,7 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
               <button
                 type="button"
                 onClick={() => setSelectedGalleryImage(project.image)}
-                className="absolute bottom-4 right-4 p-2.5 bg-slate-950/80 hover:bg-primary text-white rounded-xl backdrop-blur-md transition shadow-md cursor-pointer flex items-center gap-1.5 z-20"
+                className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 min-h-[44px] px-3.5 py-2.5 bg-slate-950/80 hover:bg-primary text-white rounded-xl backdrop-blur-md transition shadow-md cursor-pointer flex items-center gap-1.5 z-20"
               >
                 <Maximize2 className="h-4 w-4" />
                 <span className="text-xs font-bold">Ampliar Imagem</span>
@@ -385,15 +388,16 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
             <button
               type="button"
               onClick={() => setSelectedGalleryImage(null)}
-              className="absolute top-6 right-6 p-2 text-slate-400 hover:text-white bg-slate-900/80 rounded-full transition cursor-pointer"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-slate-400 hover:text-white bg-slate-900/80 rounded-full transition cursor-pointer"
+              aria-label="Fechar ampliação"
             >
               <X className="h-6 w-6" />
             </button>
-            <div className="relative max-w-4xl max-h-[85vh] overflow-hidden rounded-xl">
+            <div className="relative max-w-4xl max-h-[85dvh] overflow-hidden rounded-xl">
               <img
                 src={selectedGalleryImage}
                 alt="Ampliação"
-                className="max-h-[85vh] w-auto object-contain rounded-xl shadow-2xl border border-white/10"
+                className="max-h-[85dvh] w-auto object-contain rounded-xl shadow-2xl border border-white/10"
               />
             </div>
           </div>

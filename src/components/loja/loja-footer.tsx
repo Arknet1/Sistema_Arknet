@@ -108,29 +108,29 @@ export default function LojaFooter() {
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-white mb-4 border-l-2 border-primary pl-2.5">
               Navegação na Loja
             </h4>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-1 text-xs">
               <li>
-                <Link href="/loja" className="hover:text-primary transition">
+                <Link href="/loja" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-primary transition">
                   Todos os Produtos
                 </Link>
               </li>
               <li>
-                <Link href="/loja/favoritos" className="hover:text-primary transition">
+                <Link href="/loja/favoritos" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-primary transition">
                   Lista de Desejos / Favoritos
                 </Link>
               </li>
               <li>
-                <Link href="/loja/carrinho" className="hover:text-primary transition">
+                <Link href="/loja/carrinho" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-primary transition">
                   O Meu Carrinho
                 </Link>
               </li>
               <li>
-                <Link href="/cliente/pedidos" className="hover:text-primary transition">
+                <Link href="/cliente/perfil?tab=pedidos" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 flex items-center hover:text-primary transition">
                   Acompanhar Encomendas
                 </Link>
               </li>
               <li>
-                <Link href="/" className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition mt-2 pt-2 border-t border-white/5">
+                <Link href="/" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 inline-flex items-center gap-1 text-slate-400 hover:text-white transition mt-1 pt-2 border-t border-white/5">
                   <span>Ir para o Portal ARKNET</span>
                   <ExternalLink className="h-3 w-3 text-primary" />
                 </Link>
@@ -157,7 +157,7 @@ export default function LojaFooter() {
                 Disponíveis online em cada página de produto.
               </li>
               <li>
-                <Link href="/privacidade" className="hover:text-white transition text-[11px] underline block mt-2">
+                <Link href="/privacidade" className="min-h-[44px] sm:min-h-0 py-2 sm:py-1 inline-flex items-center hover:text-white transition text-[11px] underline mt-1">
                   Política de Privacidade
                 </Link>
               </li>
@@ -169,11 +169,11 @@ export default function LojaFooter() {
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-white mb-4 border-l-2 border-primary pl-2.5">
               Contactos e Faturação
             </h4>
-            <ul className="space-y-3 text-xs">
+            <ul className="space-y-1.5 text-xs">
               {phones.map((phone) => (
                 <li key={phone} className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 text-primary shrink-0" />
-                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="hover:text-white transition font-mono [overflow-wrap:anywhere] py-1">
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="min-h-[44px] sm:min-h-0 flex items-center hover:text-white transition font-mono [overflow-wrap:anywhere] py-2 sm:py-1">
                     {phone}
                   </a>
                 </li>
@@ -182,7 +182,7 @@ export default function LojaFooter() {
               {emails.map((email) => (
                 <li key={email} className="flex items-center gap-2.5 min-w-0">
                   <Mail className="h-4 w-4 text-primary shrink-0" />
-                  <a href={`mailto:${email}`} className="hover:text-white transition [overflow-wrap:anywhere] break-all py-1 min-w-0">
+                  <a href={`mailto:${email}`} className="min-h-[44px] sm:min-h-0 flex items-center hover:text-white transition [overflow-wrap:anywhere] break-all py-2 sm:py-1 min-w-0">
                     {email}
                   </a>
                 </li>
