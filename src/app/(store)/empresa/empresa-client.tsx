@@ -27,6 +27,7 @@ import executiveCommercial from '@/assets/office.jpeg'
 import { mockAboutUs, mockWhyChooseUs } from '@/lib/mock-data'
 import { dataStore, ExecutiveMember } from '@/lib/data-store'
 import { CountUp } from '@/components/count-up'
+import TalentosSection from '@/components/talentos-section'
 import TicketsSection from '@/components/tickets-section'
 import Footer from '@/components/footer'
 
@@ -513,7 +514,10 @@ export default function EmpresaClient() {
         </div>
       </section>
 
-      {/* 6. Ouvidoria & Reclamações Section */}
+      {/* 6. Talentos */}
+      <TalentosSection />
+
+      {/* 7. Ouvidoria & Reclamações Section */}
       <TicketsSection id="ouvidoria-empresa" />
 
       {/* Footer */}

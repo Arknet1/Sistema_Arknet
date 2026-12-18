@@ -114,6 +114,21 @@ export function AdminHeader({ onOpenMobileMenu }: AdminHeaderProps) {
           })
         })
 
+      // Candidaturas Talentos recebidas
+      ;(db.applications || [])
+        .filter((a) => a.status === 'recebida')
+        .slice(0, 3)
+        .forEach((a: any) => {
+          list.push({
+            id: a.id,
+            title: `Talentos: ${a.name || a.candidateName || 'Nova candidatura'}`,
+            description: `${a.interestArea || a.jobTitle || 'Candidatura espontânea'} · ${a.email || ''}`,
+            time: new Date(a.appliedAt || a.createdAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            link: '/admin/talentos',
+            type: 'application',
+          })
+        })
+
       setRecentNotifications(list)
       setUnreadCount(list.length)
     }
@@ -145,6 +160,8 @@ export function AdminHeader({ onOpenMobileMenu }: AdminHeaderProps) {
         return 'Testemunhos de Clientes'
       case '/admin/parceiros':
         return 'Marcas & Parceiros'
+      case '/admin/talentos':
+        return 'Talentos'
       case '/admin/definicoes':
         return 'Definições Gerais da Empresa'
       case '/admin/utilizadores':

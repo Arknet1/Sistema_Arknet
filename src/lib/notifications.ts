@@ -200,3 +200,95 @@ export async function notifyNewLead(lead: any) {
     console.warn('[Notificação Lead] Erro não bloqueante:', err.message)
   }
 }
+
+/**
+ * Notifica a equipa e o candidato sobre uma nova candidatura recebida na secção Talentos
+ */
+export async function notifyNewTalentApplication(application: {
+  id: string
+  name: string
+  email: string
+  phone: string
+  interestArea: string
+  academicBackground: string
+  presentation: string
+  cvFileName?: string
+}) {
+  try {
+    const { transporter, from, adminEmail } = await getMailer()
+    if (!transporter) return
+
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.arknet.co.ao'
+    const esc = (val: string) =>
+      String(val || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+
+    const internalHtml = `<!DOCTYPE html>
+<html lang="pt">
+<body style="font-family: sans-serif; background: #f8fafc; padding: 20px;">
+  <div style="max-width: 580px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <div style="background: #0B1F5B; padding: 20px 24px; color: #ffffff;">
+      <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #fca5a5; font-weight: 700;">Talentos ARKNET</span>
+      <h2 style="margin: 6px 0 0 0; font-size: 18px;">Nova Candidatura Espontânea</h2>
+    </div>
+    <div style="padding: 24px; font-size: 13px; color: #334155; line-height: 1.7;">
+      <table width="100%" style="border-collapse: collapse;">
+        <tr><td style="padding: 4px 0;"><strong>Referência:</strong></td><td>${esc(application.id)}</td></tr>
+        <tr><td style="padding: 4px 0;"><strong>Nome Completo:</strong></td><td>${esc(application.name)}</td></tr>
+        <tr><td style="padding: 4px 0;"><strong>E-mail:</strong></td><td><a href="mailto:${esc(application.email)}">${esc(application.email)}</a></td></tr>
+        <tr><td style="padding: 4px 0;"><strong>Telefone:</strong></td><td>${esc(application.phone)}</td></tr>
+        <tr><td style="padding: 4px 0;"><strong>Área de Interesse:</strong></td><td><strong style="color: #0B1F5B;">${esc(application.interestArea)}</strong></td></tr>
+        <tr><td style="padding: 4px 0;"><strong>Formação Académica:</strong></td><td>${esc(application.academicBackground)}</td></tr>
+        <tr><td style="padding: 4px 0;"><strong>Currículo PDF:</strong></td><td>${esc(application.cvFileName || 'Anexado no servidor')}</td></tr>
+      </table>
+      <div style="margin-top: 16px; background: #f1f5f9; padding: 12px; border-left: 3px solid #E30613; border-radius: 4px;">
+        <strong>Apresentação Pessoal:</strong><br />
+        ${esc(application.presentation).replace(/\n/g, '<br />')}
+      </div>
+    </div>
+  </div>
+</body>
+</html>`
+
+    const candidateHtml = `<!DOCTYPE html>
+<html lang="pt">
+<body style="font-family: sans-serif; background: #f8fafc; padding: 20px;">
+  <div style="max-width: 560px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <div style="background: #0B1F5B; padding: 20px 24px; color: #ffffff;">
+      <strong style="font-size: 18px; letter-spacing: 0.5px;">ARKNET<span style="color: #E30613;">.</span></strong>
+      <div style="font-size: 11px; color: #cbd5e1; text-transform: uppercase; margin-top: 4px;">Secção Talentos</div>
+    </div>
+    <div style="padding: 24px; font-size: 14px; color: #334155; line-height: 1.6;">
+      <h3 style="margin-top: 0; color: #0B1F5B;">Olá, ${esc(application.name)}!</h3>
+      <p>Confirmamos a recepção da sua candidatura espontânea para a área de <strong>${esc(application.interestArea)}</strong> na ARKNET.</p>
+      <p style="font-size: 13px; color: #475569;">Referência da candidatura: <strong>${esc(application.id)}</strong></p>
+      <p style="font-size: 13px; color: #64748b; margin-bottom: 0;">A nossa equipa irá analisar o seu perfil e currículo e entrará em contacto caso surja uma oportunidade compatível.</p>
+    </div>
+    <div style="padding: 14px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center; font-size: 11px; color: #94a3b8;">
+      ARKNET Angola · <a href="${siteUrl}/empresa/#talentos" style="color: #0B1F5B; text-decoration: none;">www.arknet.co.ao/empresa/#talentos</a>
+    </div>
+  </div>
+</body>
+</html>`
+
+    await transporter.sendMail({
+      from,
+      to: adminEmail,
+      subject: `[Talentos ARKNET] Nova candidatura: ${application.name} (${application.interestArea})`,
+      html: internalHtml,
+    })
+
+    if (application.email) {
+      await transporter.sendMail({
+        from,
+        to: application.email,
+        subject: `ARKNET Talentos - Confirmação de Candidatura (${application.id})`,
+        html: candidateHtml,
+      })
+    }
+  } catch (err: any) {
+    console.warn('[Notificação Talentos] Erro não bloqueante:', err.message)
+  }
+}

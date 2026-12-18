@@ -37,7 +37,11 @@ import { useCustomerAuth } from '@/lib/customer-auth-context'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [userDropdownOpen, setUserDropdownOpen] = useState(false)
+  const [empresaDropdownOpen, setEmpresaDropdownOpen] = useState(false)
+  const [empresaMobileOpen, setEmpresaMobileOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const empresaDropdownRef = useRef<HTMLDivElement>(null)
+  const empresaHoverAtRef = useRef<number>(0)
   const router = useRouter()
   const pathname = usePathname()
   const { itemCount } = useCart()
@@ -51,14 +55,29 @@ export default function Navbar() {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setUserDropdownOpen(false)
       }
+      if (empresaDropdownRef.current && !empresaDropdownRef.current.contains(event.target as Node)) {
+        setEmpresaDropdownOpen(false)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setUserDropdownOpen(false)
+        setEmpresaDropdownOpen(false)
+      }
     }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
   }, [])
 
   // Close dropdown on route change
   useEffect(() => {
     setUserDropdownOpen(false)
+    setEmpresaDropdownOpen(false)
+    setEmpresaMobileOpen(false)
     setOpen(false)
   }, [pathname])
 
@@ -95,9 +114,14 @@ export default function Navbar() {
     router.push('/login')
   }
 
+  const empresaSublinks = [
+    { label: 'Sobre Nós', href: '/empresa' },
+    { label: 'Talentos', href: '/empresa/#talentos' },
+  ]
+
   const links = [
     { label: 'Início', href: '/' },
-    { label: 'Empresa', href: '/empresa' },
+    { label: 'Empresa', href: '/empresa', submenu: empresaSublinks },
     { label: 'Serviços', href: '/servicos' },
     { label: 'Projetos', href: '/projetos' },
     { label: 'Loja', href: '/loja' },
@@ -123,15 +147,73 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden lg:flex items-center gap-2.5 xl:gap-5">
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={resolveHref(item.href)}
-              className="text-[11px] xl:text-xs font-bold uppercase tracking-wider text-slate-700 transition hover:text-primary whitespace-nowrap"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {links.map((item) =>
+            item.submenu ? (
+              <div
+                key={item.href}
+                className="relative"
+                ref={empresaDropdownRef}
+                onMouseEnter={() => {
+                  if (!empresaDropdownOpen) {
+                    empresaHoverAtRef.current = Date.now()
+                  }
+                  setEmpresaDropdownOpen(true)
+                }}
+                onMouseLeave={() => setEmpresaDropdownOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    const justOpenedByHover = Date.now() - empresaHoverAtRef.current < 300
+                    setEmpresaDropdownOpen((prev) => (justOpenedByHover ? true : !prev))
+                  }}
+                  aria-expanded={empresaDropdownOpen}
+                  aria-haspopup="menu"
+                  className={`inline-flex items-center gap-1 py-2 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition whitespace-nowrap cursor-pointer ${
+                    pathname?.startsWith('/empresa') ? 'text-primary' : 'text-slate-700 hover:text-primary'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      empresaDropdownOpen ? 'rotate-180 text-primary' : ''
+                    }`}
+                  />
+                </button>
+
+                {empresaDropdownOpen && (
+                  <div
+                    role="menu"
+                    className="absolute left-0 top-full pt-1.5 z-50 w-48 animate-in fade-in zoom-in-95 duration-150"
+                  >
+                    <div className="bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 overflow-hidden">
+                      {item.submenu.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          role="menuitem"
+                          onClick={() => setEmpresaDropdownOpen(false)}
+                          className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-[#0B1F5B]/5 hover:text-[#0B1F5B] rounded-lg transition"
+                        >
+                          <span>{sub.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                href={resolveHref(item.href)}
+                className={`text-[11px] xl:text-xs font-bold uppercase tracking-wider transition hover:text-primary whitespace-nowrap ${
+                  pathname === item.href ? 'text-primary' : 'text-slate-700'
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
 
           <Link
             href="/loja/favoritos"
@@ -379,16 +461,52 @@ export default function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="p-6 sm:p-8 bg-white overflow-y-auto">
               <div className="flex flex-col gap-2 mt-8">
-                {links.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={resolveHref(item.href)}
-                    onClick={() => setOpen(false)}
-                    className="min-h-[44px] flex items-center px-2 text-base text-slate-900 font-bold uppercase tracking-wider hover:text-primary transition rounded-md hover:bg-slate-50"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                {links.map((item) =>
+                  item.submenu ? (
+                    <div key={item.href} className="flex flex-col">
+                      <button
+                        type="button"
+                        onClick={() => setEmpresaMobileOpen((prev) => !prev)}
+                        aria-expanded={empresaMobileOpen}
+                        className="min-h-[44px] flex items-center justify-between px-2 text-base text-slate-900 font-bold uppercase tracking-wider hover:text-primary transition rounded-md hover:bg-slate-50"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${
+                            empresaMobileOpen ? 'rotate-180 text-primary' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {empresaMobileOpen && (
+                        <div className="ml-3 pl-3 border-l-2 border-[#0B1F5B]/20 flex flex-col gap-1 my-1">
+                          {item.submenu.map((sub) => (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              onClick={() => {
+                                setEmpresaMobileOpen(false)
+                                setOpen(false)
+                              }}
+                              className="min-h-[44px] flex items-center px-3 text-sm text-slate-700 font-bold uppercase tracking-wider hover:text-[#0B1F5B] transition rounded-md hover:bg-slate-50"
+                            >
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <Link
+                      key={item.href}
+                      href={resolveHref(item.href)}
+                      onClick={() => setOpen(false)}
+                      className="min-h-[44px] flex items-center px-2 text-base text-slate-900 font-bold uppercase tracking-wider hover:text-primary transition rounded-md hover:bg-slate-50"
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
 
                 <Link
                   href="/loja/favoritos"

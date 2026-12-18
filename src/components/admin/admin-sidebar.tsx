@@ -62,6 +62,7 @@ export function AdminSidebar({ isMobileOpen, onCloseMobile }: AdminSidebarProps)
   const [lowStockCount, setLowStockCount] = useState(0)
   const [pendingReservations, setPendingReservations] = useState(0)
   const [newTicketsCount, setNewTicketsCount] = useState(0)
+  const [newTalentsCount, setNewTalentsCount] = useState(0)
 
   useEffect(() => {
     const fetchTicketsCount = async () => {
@@ -71,6 +72,22 @@ export function AdminSidebar({ isMobileOpen, onCloseMobile }: AdminSidebarProps)
           const data = await res.json()
           if (data.success && data.stats) {
             setNewTicketsCount(data.stats.novos || 0)
+          }
+        }
+      } catch {}
+    }
+
+    const fetchTalentsCount = async () => {
+      try {
+        const token = typeof window !== 'undefined' ? localStorage.getItem('arknet_admin_token') : null
+        const res = await fetch('/api/admin/talentos?status=recebida', {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          credentials: 'include',
+        })
+        if (res.ok) {
+          const data = await res.json()
+          if (data.success && data.stats) {
+            setNewTalentsCount(data.stats.recebidas || 0)
           }
         }
       } catch {}
@@ -91,11 +108,16 @@ export function AdminSidebar({ isMobileOpen, onCloseMobile }: AdminSidebarProps)
       setLowStockCount(lowStock)
 
       setPendingReservations((db.reservations || []).filter((r) => r.status === 'pendente').length)
+      setNewTalentsCount((db.applications || []).filter((a) => a.status === 'recebida').length)
       fetchTicketsCount()
+      fetchTalentsCount()
     }
 
     updateCounts()
-    const interval = setInterval(fetchTicketsCount, 25000)
+    const interval = setInterval(() => {
+      fetchTicketsCount()
+      fetchTalentsCount()
+    }, 25000)
     const unsubscribe = dataStore.subscribe(updateCounts)
     return () => {
       unsubscribe()
@@ -211,6 +233,13 @@ export function AdminSidebar({ isMobileOpen, onCloseMobile }: AdminSidebarProps)
           label: 'Parceiros e Clientes',
           href: '/admin/parceiros',
           icon: Handshake,
+        },
+        {
+          label: 'Talentos',
+          href: '/admin/talentos',
+          icon: Sparkles,
+          badge: newTalentsCount > 0 ? `${newTalentsCount} nova${newTalentsCount === 1 ? '' : 's'}` : undefined,
+          badgeColor: 'bg-secondary text-white font-bold',
         },
       ],
     },

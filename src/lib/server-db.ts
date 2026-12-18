@@ -1394,6 +1394,188 @@ export function appendServerApplication(application: any) {
   return writeServerDb({ applications })
 }
 
+function normalizeApplicationRecord(prismaRow: any, jsonRow?: any) {
+  const rawMessage = String(prismaRow?.message ?? jsonRow?.message ?? '')
+  const extractLine = (prefix: string) => {
+    const match = rawMessage.match(new RegExp(`^${prefix}:\\s*(.+)$`, 'mi'))
+    return match ? match[1].trim() : ''
+  }
+  const extractPresentation = () => {
+    const marker = 'Apresentação pessoal:'
+    const idx = rawMessage.indexOf(marker)
+    if (idx >= 0) {
+      return rawMessage.slice(idx + marker.length).trim()
+    }
+    return jsonRow?.presentation || rawMessage
+  }
+
+  const appliedIso =
+    prismaRow?.appliedAt instanceof Date
+      ? prismaRow.appliedAt.toISOString()
+      : prismaRow?.appliedAt || jsonRow?.appliedAt || jsonRow?.createdAt || new Date().toISOString()
+
+  const resumeUrl = prismaRow?.resumeUrl || jsonRow?.resumeUrl || jsonRow?.cvUrl || null
+
+  return {
+    id: prismaRow?.id || jsonRow?.id,
+    jobId: prismaRow?.jobId ?? jsonRow?.jobId ?? null,
+    jobTitle: prismaRow?.jobTitle || jsonRow?.jobTitle || jsonRow?.interestArea || 'Candidatura Espontânea',
+    interestArea: jsonRow?.interestArea || prismaRow?.jobTitle || jsonRow?.jobTitle || 'Geral',
+    academicBackground: jsonRow?.academicBackground || extractLine('Formação académica'),
+    presentation: jsonRow?.presentation || extractPresentation(),
+    candidateName: prismaRow?.name || jsonRow?.candidateName || jsonRow?.name || '',
+    name: prismaRow?.name || jsonRow?.name || jsonRow?.candidateName || '',
+    email: prismaRow?.email || jsonRow?.email || jsonRow?.candidateEmail || '',
+    phone: prismaRow?.phone || jsonRow?.phone || jsonRow?.candidatePhone || '',
+    resumeUrl,
+    cvFileName:
+      jsonRow?.cvFileName || (resumeUrl ? path.basename(String(resumeUrl)) : undefined),
+    message: rawMessage,
+    notes: jsonRow?.notes || '',
+    status: prismaRow?.status || jsonRow?.status || 'recebida',
+    appliedAt: appliedIso,
+    createdAt: jsonRow?.createdAt || appliedIso,
+    updatedAt: jsonRow?.updatedAt || appliedIso,
+  }
+}
+
+/**
+ * Lista todas as candidaturas de Talentos sincronizando Prisma + JSON fallback
+ */
+export async function getTalentApplicationsServerAsync() {
+  const fallback = readServerDbFallback()
+  const jsonApps: any[] = Array.isArray(fallback.applications) ? fallback.applications : []
+  const jsonById = new Map(jsonApps.filter((a) => a?.id).map((a) => [a.id, a]))
+
+  try {
+    const prismaApps = await prisma.jobApplication.findMany({
+      orderBy: { appliedAt: 'desc' },
+    })
+    const seen = new Set<string>()
+    const merged = prismaApps.map((row) => {
+      seen.add(row.id)
+      return normalizeApplicationRecord(row, jsonById.get(row.id))
+    })
+    for (const jRow of jsonApps) {
+      if (jRow?.id && !seen.has(jRow.id)) {
+        merged.push(normalizeApplicationRecord(null, jRow))
+      }
+    }
+    return merged.sort(
+      (a, b) => new Date(b.appliedAt).getTime() - new Date(a.appliedAt).getTime()
+    )
+  } catch (err) {
+    console.error('[getTalentApplicationsServerAsync] Fallback JSON:', err)
+    return jsonApps
+      .map((row) => normalizeApplicationRecord(null, row))
+      .sort((a, b) => new Date(b.appliedAt).getTime() - new Date(a.appliedAt).getTime())
+  }
+}
+
+/**
+ * Atualiza estado e notas internas de uma candidatura no Prisma e arknet-db.json
+ */
+export async function updateTalentApplicationServerAsync(
+  id: string,
+  updates: { status?: string; notes?: string }
+) {
+  const nowIso = new Date().toISOString()
+
+  try {
+    const dataToUpdate: any = {}
+    if (updates.status !== undefined) dataToUpdate.status = updates.status
+    if (Object.keys(dataToUpdate).length > 0) {
+      await prisma.jobApplication.updateMany({
+        where: { id },
+        data: dataToUpdate,
+      })
+    }
+  } catch (err) {
+    console.error('[updateTalentApplicationServerAsync] Erro Prisma:', err)
+  }
+
+  const current = readServerDbFallback()
+  const jsonApps: any[] = Array.isArray(current.applications) ? current.applications : []
+  let foundInJson = false
+
+  const updatedApps = jsonApps.map((app) => {
+    if (app?.id === id) {
+      foundInJson = true
+      return {
+        ...app,
+        ...(updates.status !== undefined ? { status: updates.status } : {}),
+        ...(updates.notes !== undefined ? { notes: updates.notes } : {}),
+        updatedAt: nowIso,
+      }
+    }
+    return app
+  })
+
+  if (!foundInJson) {
+    try {
+      const prismaRow = await prisma.jobApplication.findUnique({ where: { id } })
+      if (prismaRow) {
+        const normalized = normalizeApplicationRecord(prismaRow)
+        updatedApps.unshift({
+          ...normalized,
+          ...(updates.status !== undefined ? { status: updates.status } : {}),
+          ...(updates.notes !== undefined ? { notes: updates.notes } : {}),
+          updatedAt: nowIso,
+        })
+        foundInJson = true
+      }
+    } catch {}
+  }
+
+  if (!foundInJson) return null
+
+  writeServerDb({ applications: updatedApps })
+  const updatedJson = updatedApps.find((a) => a?.id === id)
+  return normalizeApplicationRecord(null, updatedJson)
+}
+
+/**
+ * Elimina candidatura no Prisma, JSON e remove ficheiro PDF associado em public/uploads/talentos
+ */
+export async function deleteTalentApplicationServerAsync(id: string) {
+  let resumeUrl: string | null = null
+
+  try {
+    const existing = await prisma.jobApplication.findUnique({
+      where: { id },
+      select: { resumeUrl: true },
+    })
+    if (existing?.resumeUrl) resumeUrl = existing.resumeUrl
+    await prisma.jobApplication.deleteMany({ where: { id } })
+  } catch (err) {
+    console.error('[deleteTalentApplicationServerAsync] Erro Prisma:', err)
+  }
+
+  const current = readServerDbFallback()
+  const jsonApps: any[] = Array.isArray(current.applications) ? current.applications : []
+  const targetJson = jsonApps.find((a) => a?.id === id)
+  if (!resumeUrl && targetJson) {
+    resumeUrl = targetJson.resumeUrl || targetJson.cvUrl || null
+  }
+
+  const updatedApps = jsonApps.filter((a) => a?.id !== id)
+  writeServerDb({ applications: updatedApps })
+
+  if (resumeUrl && typeof resumeUrl === 'string' && resumeUrl.startsWith('/uploads/talentos/')) {
+    const talentosDir = path.resolve(process.cwd(), 'public', 'uploads', 'talentos')
+    const diskPath = path.resolve(process.cwd(), 'public', resumeUrl.replace(/^\//, ''))
+    if (diskPath.startsWith(talentosDir + path.sep) && fs.existsSync(diskPath)) {
+      try {
+        fs.unlinkSync(diskPath)
+      } catch (fsErr) {
+        console.warn('[deleteTalentApplicationServerAsync] Falha ao apagar PDF:', fsErr)
+      }
+    }
+  }
+
+  return true
+}
+
 /**
  * Elimina uma reserva de produto no Prisma e no arknet-db.json de forma atómica
  */
