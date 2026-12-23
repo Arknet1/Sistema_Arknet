@@ -8,9 +8,14 @@
 export const JMATOS_BANK_DETAILS = {
   holder: 'J.MATOS TECNOLOGIA, LDA.',
   nif: '5412398760',
-  baiIban: 'AO06 0040 0000 1234 5678 9012 3',
-  bfaIban: 'AO06 0006 0000 9876 5432 1098 7',
-  atlanticoIban: 'AO06 0055 0000 4567 8901 2345 6',
+  bfaIban: '0006.0000.0306.9439.3012.5',
+  bciIban: '0005.0000.4382.6929.1019.7',
+  bpcIban: '0010.0152.0329.2769.0117.3',
+  accounts: [
+    { bank: 'BFA', label: 'Banco BFA', iban: '0006.0000.0306.9439.3012.5' },
+    { bank: 'BCI', label: 'Banco BCI', iban: '0005.0000.4382.6929.1019.7' },
+    { bank: 'BPC', label: 'Banco BPC', iban: '0010.0152.0329.2769.0117.3' },
+  ],
   phone: '+244 935 208 449',
   email: 'loja@jmatos.ao',
   address: 'Rua Directa do Kero, Casa Nº 32 R/C, Projecto Nova Vida / Kilamba, Luanda',

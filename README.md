@@ -94,7 +94,7 @@ Crie um ficheiro `.env` na raiz do projeto baseado no `.env.example`:
 | `SMTP_HOST` | Servidor SMTP para envio de emails | `smtp.gmail.com` ou `smtp.arknet.co.ao` |
 | `SMTP_PORT` | Porta SMTP | `587` (TLS) ou `465` (SSL) |
 | `SMTP_SECURE` | Utilizar SSL/TLS direto | `true` ou `false` |
-| `SMTP_USER` | Utilizador / Email de envio | `arknet40@gmail.com` |
+| `SMTP_USER` | Utilizador / Email de envio | `arknet133@gmail.com` |
 | `SMTP_PASS` | Palavra-passe de aplicação | `sua_senha_de_aplicacao` |
 | `SMTP_FROM` | Nome e email no cabeçalho De | `"ARKNET Telecom" <comercial@arknet.co.ao>` |
 
@@ -126,13 +126,13 @@ npm run db:seed     # Carrega os dados iniciais a partir de data/arknet-db.json
 
 Aceda à área de gestão através de: `/admin` (ou `/login`)
 
-### Contas Pré-configuradas:
+### Contas de Administração (ARKNET & Loja J.Matos):
 - **Administrador Principal:**
-  - Email: `admin@arknet.co.ao` ou `admin@arknet.ao`
-  - Acesso: Acesso total (Produtos, Encomendas, Relatórios, Backups, Utilizadores, Definições)
+  - Email: `arknet133@gmail.com`
+  - Acesso: Acesso total (Loja, Produtos, Encomendas, Relatórios, Backups, Utilizadores, Definições e Portal ARKNET)
 - **Editor de Conteúdos:**
-  - Email: `editor@arknet.co.ao`
-  - Acesso: Gestão de catálogo, eventos e pedidos de contacto
+  - Email: `editor@arknet.ao`
+  - Acesso: Gestão de catálogo, conteúdos e pedidos de contacto
 
 > ⚠️ **IMPORTANTE:** Por motivos de segurança, altere as palavras-passe padrão logo após o primeiro acesso através de `/admin/utilizadores` ou no separador de perfil.
 

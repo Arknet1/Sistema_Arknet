@@ -38,8 +38,7 @@ export async function middleware(request: NextRequest) {
     }
 
     const payload = await verifySessionToken(token)
-    const roleUpper = payload?.role?.toUpperCase()
-    const canAccessStore = roleUpper === 'ADMINISTRADOR' || payload?.role === 'admin' || payload?.role === 'editor'
+    const canAccessStore = payload?.role === 'admin' || payload?.role === 'editor'
 
     if (!payload || !canAccessStore) {
       return NextResponse.json(
@@ -58,8 +57,7 @@ export async function middleware(request: NextRequest) {
     }
 
     const payload = await verifySessionToken(adminCookie)
-    const roleUpper = payload?.role?.toUpperCase()
-    const canAccessStore = roleUpper === 'ADMINISTRADOR' || payload?.role === 'admin' || payload?.role === 'editor'
+    const canAccessStore = payload?.role === 'admin' || payload?.role === 'editor'
 
     if (!payload || !canAccessStore) {
       return NextResponse.redirect(new URL('/login', request.url))

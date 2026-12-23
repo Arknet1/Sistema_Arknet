@@ -616,9 +616,12 @@ export function writeServerDb(data: any) {
       reservations: data.reservations !== undefined ? (Array.isArray(data.reservations) ? data.reservations : []) : (existingData.reservations || []),
       eventRegistrations: data.eventRegistrations !== undefined ? (Array.isArray(data.eventRegistrations) ? data.eventRegistrations : []) : (existingData.eventRegistrations || []),
       applications: data.applications !== undefined ? (Array.isArray(data.applications) ? data.applications : []) : (existingData.applications || []),
-      // Users e customers: merge por ID
-      users: data.users && data.users.length > 0
-        ? mergeArrayById(existingData.users || [], data.users)
+      // Users: se enviado explicitamente, respeitar a lista fornecida preservando passwordHash se omitido; customers faz merge por ID
+      users: Array.isArray(data.users) && data.users.length > 0
+        ? data.users.map((u: any) => {
+            const prev = (existingData.users || []).find((ex: any) => ex?.id === u?.id)
+            return prev ? { ...prev, ...u } : u
+          })
         : (existingData.users || INITIAL_DB.users),
       customers: data.customers && data.customers.length > 0
         ? mergeArrayById(existingData.customers || [], data.customers)

@@ -224,6 +224,8 @@ export async function POST(request: NextRequest) {
       academicBackground,
       presentation,
       cvFileName: cvFile.name || storedFileName,
+      cvBuffer: buffer,
+      cvFilePath: savedFilePath,
     }).catch(() => undefined)
 
     return NextResponse.json(

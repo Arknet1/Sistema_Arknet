@@ -490,7 +490,7 @@ const DEFAULT_USERS: AdminUser[] = [
   {
     id: 'user-admin',
     name: 'Administrador ARKNET',
-    email: 'admin@arknet.co.ao',
+    email: 'arknet133@gmail.com',
     role: 'admin',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
     status: 'active',
@@ -498,14 +498,14 @@ const DEFAULT_USERS: AdminUser[] = [
     lastLogin: new Date().toISOString(),
   },
   {
-    id: 'user-admin-ao',
-    name: 'Administrador Principal',
-    email: 'admin@arknet.ao',
-    role: 'admin',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    id: 'user-editor-ao',
+    name: 'Gestor de Conteúdo',
+    email: 'editor@arknet.ao',
+    role: 'editor',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
     status: 'active',
-    createdAt: '2026-01-01T00:00:00Z',
-    lastLogin: new Date().toISOString(),
+    createdAt: '2026-01-10T00:00:00Z',
+    lastLogin: '2026-09-08T15:29:27.786Z',
   },
 ]
 

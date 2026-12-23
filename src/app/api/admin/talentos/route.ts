@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdminAuth } from '@/lib/tickets/admin-auth-guard'
 import { getTalentApplicationsServerAsync } from '@/lib/server-db'
+import { getTalentosRecipientEmail } from '@/lib/notifications'
 
 /**
  * GET /api/admin/talentos
@@ -52,6 +53,7 @@ export async function GET(request: NextRequest) {
         success: true,
         applications: filtered,
         stats,
+        recipientEmail: getTalentosRecipientEmail(),
       },
       { headers: { 'Cache-Control': 'no-store' } }
     )

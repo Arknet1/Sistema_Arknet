@@ -109,6 +109,7 @@ export default function AdminTalentosPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | ApplicationStatus>('all')
   const [areaFilter, setAreaFilter] = useState('all')
+  const [recipientEmail, setRecipientEmail] = useState('recrutamento@jmatostecnologias.net')
 
   // Detail modal state
   const [selectedApp, setSelectedApp] = useState<TalentApplicationRecord | null>(null)
@@ -134,6 +135,7 @@ export default function AdminTalentosPage() {
       }
       setApplications(data.applications || [])
       if (data.stats) setStats(data.stats)
+      if (data.recipientEmail) setRecipientEmail(data.recipientEmail)
       if (showFeedback) info('Lista de Talentos actualizada com o servidor.')
     } catch {
       if (showFeedback) toastError('Não foi possível contactar o servidor.')
@@ -300,6 +302,13 @@ export default function AdminTalentosPage() {
           </div>
           <p className="text-xs text-slate-500 mt-1">
             Gestão de candidaturas espontâneas recebidas através da página Empresa (/empresa/#talentos).
+          </p>
+          <p className="text-[11px] text-slate-600 mt-1.5 inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded">
+            <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span>
+              Encaminhamento automático dos currículos (PDF):{' '}
+              <strong className="text-slate-900">{recipientEmail}</strong>
+            </span>
           </p>
         </div>
 

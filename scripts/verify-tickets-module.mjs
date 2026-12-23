@@ -144,7 +144,7 @@ async function runTests() {
   }
 
   // 5. Teste de Acesso de Administrador Autenticado a /api/admin/tickets
-  const adminToken = createTestToken('admin-root', 'admin@arknet.ao', 'admin')
+  const adminToken = createTestToken('user-admin', 'arknet133@gmail.com', 'admin')
   let foundTicketId = null
 
   try {

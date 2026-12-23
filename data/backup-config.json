@@ -2,7 +2,7 @@
   "enabled": true,
   "frequency": "daily",
   "maxBackups": 15,
-  "lastBackupAt": "2026-11-17T09:21:28.212Z",
-  "nextBackupAt": "2026-11-18T09:21:28.212Z",
+  "lastBackupAt": "2026-12-23T12:53:30.554Z",
+  "nextBackupAt": "2026-12-24T12:53:30.554Z",
   "autoClean": true
 }

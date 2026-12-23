@@ -333,7 +333,7 @@ export function generateClassicNewsletterHtml(options: NewsletterTemplateOptions
   const absCoverImage = options.coverImage ? toAbsoluteUrl(options.coverImage, baseUrl) : null
   const coverAlt = (options.coverImageAlt || options.subject || 'Capa ARKNET Newsletter').replace(/"/g, '&quot;')
   
-  const unsubscribeEmail = options.unsubscribeEmail || process.env.SMTP_USER || 'arknet40@gmail.com'
+  const unsubscribeEmail = options.unsubscribeEmail || process.env.SMTP_USER || 'arknet133@gmail.com'
 
   const currentDate = new Date().toLocaleDateString('pt-PT', {
     month: 'long',

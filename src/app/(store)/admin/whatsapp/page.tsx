@@ -63,12 +63,13 @@ export default function AdminWhatsAppBotPage() {
   const [companyLocation, setCompanyLocation] = useState('Luanda / KK5000')
   const [companyPhone, setCompanyPhone] = useState('+244 935 208 449')
   const [companyStoreUrl, setCompanyStoreUrl] = useState('https://arknet.co.ao/loja')
-  const [paymentMethods, setPaymentMethods] = useState('Transferência Bancária (BAI, BFA, BIC), Depósito e Multicaixa Express (MCX)')
+  const [paymentMethods, setPaymentMethods] = useState('Transferência Bancária (BFA, BCI, BPC), Depósito e Multicaixa Express (MCX)')
   const [deliveryInfo, setDeliveryInfo] = useState('Toda Luanda e outras províncias (Prazo: 24h a 48h úteis)')
   const [bankHolder, setBankHolder] = useState(ARKNET_BANK_DETAILS.holder)
   const [mcxNumber, setMcxNumber] = useState(ARKNET_BANK_DETAILS.mcxNumber)
-  const [baiIban, setBaiIban] = useState(ARKNET_BANK_DETAILS.baiIban)
   const [bfaIban, setBfaIban] = useState(ARKNET_BANK_DETAILS.bfaIban)
+  const [bciIban, setBciIban] = useState(ARKNET_BANK_DETAILS.bciIban)
+  const [bpcIban, setBpcIban] = useState(ARKNET_BANK_DETAILS.bpcIban)
   const [isSaving, setIsSaving] = useState(false)
 
   // Estado do Simulador
@@ -615,21 +616,31 @@ export default function AdminWhatsAppBotPage() {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">IBAN Banco BAI:</label>
-              <input
-                type="text"
-                value={baiIban}
-                onChange={(e) => setBaiIban(e.target.value)}
-                className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-1 focus:ring-primary outline-none font-mono"
-              />
-            </div>
-
-            <div>
               <label className="text-xs font-bold text-slate-700 block mb-1">IBAN Banco BFA:</label>
               <input
                 type="text"
                 value={bfaIban}
                 onChange={(e) => setBfaIban(e.target.value)}
+                className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-1 focus:ring-primary outline-none font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-slate-700 block mb-1">IBAN Banco BCI:</label>
+              <input
+                type="text"
+                value={bciIban}
+                onChange={(e) => setBciIban(e.target.value)}
+                className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-1 focus:ring-primary outline-none font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-slate-700 block mb-1">IBAN Banco BPC:</label>
+              <input
+                type="text"
+                value={bpcIban}
+                onChange={(e) => setBpcIban(e.target.value)}
                 className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-1 focus:ring-primary outline-none font-mono"
               />
             </div>

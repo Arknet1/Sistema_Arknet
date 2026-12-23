@@ -31,6 +31,7 @@ import { useCart } from '@/lib/cart'
 import { useCustomerAuth } from '@/lib/customer-auth-context'
 import { dataStore, StoreOrderItem } from '@/lib/data-store'
 import { formatLinhaPreco, formatProdutoPrice } from '@/lib/format-produto-price'
+import { JMATOS_BANK_DETAILS } from '@/lib/fatura-config'
 import jmatosLogo from '@/assets/jmatos.png'
 
 function CheckoutContent() {
@@ -386,18 +387,12 @@ function CheckoutContent() {
                 Coordenadas Bancárias Oficiais para Transferência / MCX Express (Grupo ARKNET):
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-[11px] mt-3">
-                <div className="p-2.5 bg-white border border-blue-100 rounded">
-                  <p className="font-bold text-slate-900">Banco BAI</p>
-                  <p className="text-slate-600 select-all break-all">IBAN: AO06 0040 0000 1234 5678 9012 3</p>
-                </div>
-                <div className="p-2.5 bg-white border border-blue-100 rounded">
-                  <p className="font-bold text-slate-900">Banco BFA</p>
-                  <p className="text-slate-600 select-all break-all">IBAN: AO06 0006 0000 9876 5432 1098 7</p>
-                </div>
-                <div className="p-2.5 bg-white border border-blue-100 rounded">
-                  <p className="font-bold text-slate-900">Banco BIC</p>
-                  <p className="text-slate-600 select-all break-all">IBAN: AO06 0051 0000 5544 3322 1100 9</p>
-                </div>
+                {JMATOS_BANK_DETAILS.accounts.map((acc) => (
+                  <div key={acc.bank} className="p-2.5 bg-white border border-blue-100 rounded">
+                    <p className="font-bold text-slate-900">{acc.label}</p>
+                    <p className="text-slate-600 select-all break-all">IBAN: {acc.iban}</p>
+                  </div>
+                ))}
               </div>
               <p className="text-[11px] text-blue-800 mt-2">
                 * Titular: <strong>ARKNET TECNOLOGIA LDA</strong> • NIF: <strong>5412398760</strong>. Por favor, mencione o nº <strong>{submittedOrder.orderNumber}</strong> no descritivo e envie o comprovativo pelo WhatsApp.
@@ -746,7 +741,7 @@ function CheckoutContent() {
                             Transferência Bancária / Multicaixa Express
                           </p>
                           <p className="text-[11px] text-slate-500">
-                            Pague via BAI Directo, BFA Net, Multicaixa Express para o IBAN oficial da loja.
+                            Pague via Transferência Bancária (BFA, BCI, BPC) ou Multicaixa Express para o IBAN oficial da loja.
                           </p>
                         </div>
                       </div>

@@ -354,7 +354,7 @@ export default function AdminProdutosPage() {
         { label: 'Garantia', value: '12 Meses Oficial J.Matos' },
         { label: 'Origem', value: 'Equipamento 100% Original e Certificado' },
       ],
-      packageContents: ['1x Equipamento Original', '1x Cabo de Alimentação', '1x Manual do Utilizador'],
+      packageContents: ['1x Artigo Original em Embalagem Selada', '1x Documentação do Fabricante', '1x Garantia Oficial J.Matos'],
       applications: '',
       hasVariants: false,
       options: [],
@@ -2029,7 +2029,7 @@ export default function AdminProdutosPage() {
                           Cenários de Aplicação e Utilização Recomendada (Visão Geral)
                         </h4>
                         <p className="text-xs text-slate-500">
-                          Descreva os ambientes ideais (corporativos, industriais, bancários, data centers ou residenciais).
+                          Descreva de forma geral onde e como o artigo pode ser utilizado (uso profissional, comercial ou pessoal).
                         </p>
                       </div>
                     </div>
@@ -2038,7 +2038,7 @@ export default function AdminProdutosPage() {
                       rows={3}
                       value={formData.applications}
                       onChange={(e) => setFormData((prev) => ({ ...prev, applications: e.target.value }))}
-                      placeholder="Ex: Ideal para ambientes corporativos, infraestruturas de telecomunicações de alta densidade, escritórios modernos e entidades que exigem fiabilidade 24/7..."
+                      placeholder="Ex: Adequado para uso profissional, comercial ou pessoal, garantindo fiabilidade e praticidade no dia a dia..."
                       className="w-full p-3 bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:bg-white focus:border-primary focus:outline-none leading-relaxed"
                     />
                   </div>

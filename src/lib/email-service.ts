@@ -123,7 +123,7 @@ export async function sendPasswordRecoveryEmail(to: string, code: string, userNa
           <tr>
             <td style="padding: 16px 32px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
               <p style="font-size: 11px; color: #94a3b8; margin: 0;">
-                ARKNET Angola · Luanda · Apoio ao Cliente: arknet40@gmail.com
+                ARKNET Angola · Luanda · Apoio ao Cliente: arknet133@gmail.com
               </p>
             </td>
           </tr>
@@ -142,7 +142,7 @@ export async function sendPasswordRecoveryEmail(to: string, code: string, userNa
   }
 
   try {
-    const senderEmail = process.env.SMTP_USER || 'arknet40@gmail.com'
+    const senderEmail = process.env.SMTP_USER || 'arknet133@gmail.com'
     const fromHeader = process.env.SMTP_FROM || `"ARKNET" <${senderEmail}>`
 
     const info = await transporter.sendMail({
@@ -236,14 +236,14 @@ export async function createTransporter() {
           pass: testAccount.pass,
         },
       }),
-      from: '"ARKNET (Teste)" <arknet40@gmail.com>',
+      from: '"ARKNET (Teste)" <arknet133@gmail.com>',
       mode: 'ethereal_test' as const,
     }
   } catch (err) {
     console.warn('[ARKNET Mailer] Não foi possível criar conta de teste Ethereal, modo simulado ativado.')
     return {
       transporter: null,
-      from: '"ARKNET" <arknet40@gmail.com>',
+      from: '"ARKNET" <arknet133@gmail.com>',
       mode: 'simulated' as const,
     }
   }
@@ -626,7 +626,7 @@ export async function sendNewsletterEmail(params: SendNewsletterParams): Promise
       attachments: attachments.length > 0 ? attachments : undefined,
       headers: {
         'X-Priority': '3',
-        'List-Unsubscribe': `<mailto:${unsubscribeEmail || process.env.SMTP_USER || 'arknet40@gmail.com'}?subject=Cancelar%20Newsletter>`,
+        'List-Unsubscribe': `<mailto:${unsubscribeEmail || process.env.SMTP_USER || 'arknet133@gmail.com'}?subject=Cancelar%20Newsletter>`,
         'Precedence': 'bulk',
       },
     })
@@ -742,7 +742,7 @@ export async function sendNewsletterWelcomeEmail(to: string): Promise<SendEmailR
               <p style="font-size: 10px; color: #cbd5e1; margin: 0;">
                 Recebeu este email por ter subscrito a newsletter ARKNET (${to}).
                 <br />
-                <a href="mailto:${process.env.SMTP_USER || 'arknet40@gmail.com'}?subject=Cancelar%20Subscricao%20Newsletter&body=Pretendo%20cancelar%20a%20minha%20subscricao%20da%20newsletter%20ARKNET.%20Email:%20${encodeURIComponent(to)}" style="color: #64748b; text-decoration: underline;">Cancelar subscrição</a>
+                <a href="mailto:${process.env.SMTP_USER || 'arknet133@gmail.com'}?subject=Cancelar%20Subscricao%20Newsletter&body=Pretendo%20cancelar%20a%20minha%20subscricao%20da%20newsletter%20ARKNET.%20Email:%20${encodeURIComponent(to)}" style="color: #64748b; text-decoration: underline;">Cancelar subscrição</a>
               </p>
             </td>
           </tr>

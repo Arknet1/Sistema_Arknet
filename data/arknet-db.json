@@ -5,40 +5,12 @@
       "name": "Administrador ARKNET",
       "email": "arknet133@gmail.com",
       "password": null,
-      "passwordHash": "$scrypt$cc926713eacaa7b10ef7e3743171ffdf$8f8d01bb0707b5e417e1b8a88a98e3d8fdc35847bdb2a080eb9653866ae64f1496d061d3a4c66103280af7f944897cc848d988915f75abf03a0cd9a75ec09ebf",
+      "passwordHash": "$scrypt$f3510673d44a8f85498877759ea6fda7$22782a513d0d64956ad9c4a748843797977f4fe7b3deb525e36009b0792af6146ad4b9e7323faba33fdf39e4eb7380a6225dc0119227351249498f7d34d3abd5",
       "role": "admin",
       "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
       "status": "active",
       "createdAt": "2026-01-01T00:00:00.000Z",
-      "lastLogin": "2026-12-14T09:17:16.845Z",
-      "mustChangePassword": false,
-      "hrEmployee": null
-    },
-    {
-      "id": "user-admin-ao",
-      "name": "Administrador Principal",
-      "email": "admin@arknet.ao",
-      "password": null,
-      "passwordHash": "$scrypt$b67ef8d4545b14462e0ff7ad8ed765f8$481737695bdf42759552c5a6273ab59eb06e157a0de0e17690477e4caaf8fb332a3a6fd0148df0e9aee48e8e3f710a289a41fddd98fb172fbff882f2adda0dfe",
-      "role": "admin",
-      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-      "status": "active",
-      "createdAt": "2026-01-01T00:00:00.000Z",
-      "lastLogin": "2026-09-09T08:24:15.212Z",
-      "mustChangePassword": false
-    },
-    {
-      "id": "user-editor",
-      "name": "Editor de Conteúdo",
-      "email": "editor@arknet.co.ao",
-      "password": null,
-      "passwordHash": "$e90b7ffd4bbdbadd13f2c1084fe23834$57ec312f95fd79a944a15060ae3bf3ef525aee3ed577e67331f95a80d402c10909d6a32d74607083fb8c9cd49ed3ce86caead705d0ad1615b57d62689bc9a54a",
-      "role": "editor",
-      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-      "status": "active",
-      "createdAt": "2026-01-10T00:00:00.000Z",
-      "lastLogin": "2026-09-08T15:29:27.786Z",
-      "mustChangePassword": false
+      "lastLogin": "2026-12-23T12:53:22.975Z"
     },
     {
       "id": "user-editor-ao",
@@ -49,112 +21,8 @@
       "role": "editor",
       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
       "status": "active",
-      "createdAt": "2026-01-10T00:00:00.000Z",
-      "lastLogin": "2026-09-08T15:29:27.786Z",
-      "mustChangePassword": false
-    },
-    {
-      "id": "cmvkrzkeu0006ut9c73s1ih6q",
-      "name": "Dr. Sebastião Gaspar",
-      "email": "admin.rh@arknet.co.ao",
-      "password": null,
-      "passwordHash": "$scrypt$9c33f060f355b09b8921b6f532a261e3$2a0126f183d67b59dbdb64d493dfc628a6af5495bcf0e64fc909760eadfb721278bbaf268a14207167888b904baf366da832ca0d425f236d1ef415d469250c20",
-      "role": "ADMINISTRADOR",
-      "avatar": null,
-      "status": "active",
-      "mustChangePassword": false,
-      "createdAt": "2026-10-23T09:36:35.095Z",
-      "lastLogin": "2026-10-27T15:19:40.318Z",
-      "hrEmployee": null
-    },
-    {
-      "id": "cmvkrzkft0007ut9cz24wkvr9",
-      "name": "Teresa M. da Silva",
-      "email": "tecnico.rh@arknet.co.ao",
-      "password": null,
-      "passwordHash": "$scrypt$afa779c131b8ef8dc261f68c64851f8e$449b3337805725911c5a7b1bc3508e96c71db82dc99dae72886762d0ea3eb34f3a6cbd38259fb67e567021e1859e6772aab038731ba0c1bdf4b07a0ecbbeff86",
-      "role": "TECNICO_RH",
-      "avatar": null,
-      "status": "active",
-      "mustChangePassword": false,
-      "createdAt": "2026-10-23T09:36:35.129Z",
-      "lastLogin": "2026-10-27T07:58:55.257Z",
-      "hrEmployee": null
-    },
-    {
-      "id": "cmvkrzkgp0008ut9cmo7mjyxo",
-      "name": "Manuel António dos Santos",
-      "email": "colaborador@arknet.co.ao",
-      "password": null,
-      "passwordHash": "$scrypt$ddf9f2eca65ac4f014c70ea2ba9a4fea$026e3c5cd542127b00c32906e632319429450004316a11ccdbbb9e213810f46de77038fa26e0f76eef92824498566302f125e220c66abf6b1b4c96b15f582d19",
-      "role": "FUNCIONARIO",
-      "avatar": null,
-      "status": "active",
-      "mustChangePassword": true,
-      "createdAt": "2026-10-23T09:36:35.162Z",
-      "lastLogin": "2026-10-27T08:02:25.791Z",
-      "hrEmployee": null
-    },
-    {
-      "id": "cmvkyfute0006ut1oonfaeq39",
-      "name": "Dr. Sebastião Gaspar",
-      "email": "admin.rh@jmatos.co.ao",
-      "password": null,
-      "passwordHash": "$scrypt$b5eff9c9746a0fc80d65a64b85038184$1c13ef4011021194bb3271ca182bfc92c008fa7abfad5a5b43b325627f99e147861a1867a137461ec767462b2300cbf9eb9cdd3ef2ac57c05d82173b8a0e1158",
-      "role": "ADMINISTRADOR",
-      "avatar": null,
-      "status": "active",
-      "mustChangePassword": false,
-      "createdAt": "2026-10-23T12:37:12.770Z",
-      "lastLogin": "2026-10-23T15:39:22.674Z",
-      "hrEmployee": null
-    },
-    {
-      "id": "cmvkyfuua0007ut1ovto2yojd",
-      "name": "Teresa M. da Silva",
-      "email": "tecnico.rh@jmatos.co.ao",
-      "password": null,
-      "passwordHash": "$scrypt$1143334effc7ae860bb717fd64e27dc1$5d4b74782600ea2abe9c5d96be304148443e143b704ed369d0dfbf82c8aa6e0c06e88960e0ee5dc667bd2735e6aa1a863a96591bf3946d1159413b51a82b6d23",
-      "role": "TECNICO_RH",
-      "avatar": null,
-      "status": "active",
-      "mustChangePassword": false,
-      "createdAt": "2026-10-23T12:37:12.802Z",
-      "lastLogin": "2026-10-23T16:03:49.481Z",
-      "hrEmployee": {
-        "id": "cmvkrzkgw000aut9csgnje9ru",
-        "employeeNumber": "JM-001",
-        "fullName": "Teresa M. da Silva",
-        "biNumber": "005432101LA044",
-        "birthDate": "1991-05-14T00:00:00.000Z",
-        "gender": "F",
-        "phone": "+244 923 111 222",
-        "email": "tecnico.rh@jmatos.co.ao",
-        "address": "Rua Comandante Gika, Edifício Garden Towers, Luanda",
-        "city": "Luanda",
-        "province": "Luanda",
-        "bankName": "Banco Angolano de Investimentos (BAI)",
-        "bankIban": "AO06.0040.0000.1234.5678.9012.3",
-        "bankAccountNumber": "1234567890",
-        "admissionDate": "2023-02-01T00:00:00.000Z",
-        "status": "ACTIVO",
-        "departmentId": "cmvkrzkde0002ut9cwjvetp7h",
-        "positionId": "cmvkrzkdp0004ut9ct2l84620",
-        "directSupervisorId": null,
-        "userId": "cmvkyfuua0007ut1ovto2yojd",
-        "createdAt": "2026-10-23T09:36:35.168Z",
-        "updatedAt": "2026-10-23T15:42:35.089Z"
-      }
-    },
-    {
-      "id": "cmvkyfuv70008ut1oenvxwmb6",
-      "name": "Manuel António dos Santos",
-      "email": "colaborador@jmatos.co.ao",
-      "role": "FUNCIONARIO",
-      "avatar": null,
-      "status": "active",
-      "mustChangePassword": true,
-      "createdAt": "2026-10-23T12:37:12.836Z"
+      "createdAt": "2026-12-23T10:30:52.780Z",
+      "lastLogin": "2026-09-08T15:29:27.786Z"
     }
   ],
   "customers": [
@@ -451,7 +319,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-05T14:14:41.545Z",
-      "updatedAt": "2026-12-14T09:17:45.687Z"
+      "updatedAt": "2026-12-23T12:59:54.868Z"
     },
     {
       "id": "prod-1790954436881-qol4",
@@ -480,7 +348,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T15:20:36.881Z",
-      "updatedAt": "2026-12-14T09:17:45.690Z"
+      "updatedAt": "2026-12-23T12:59:54.870Z"
     },
     {
       "id": "prod-1790948580905-glgp",
@@ -509,7 +377,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T13:43:00.905Z",
-      "updatedAt": "2026-12-14T09:17:45.692Z"
+      "updatedAt": "2026-12-23T12:59:54.872Z"
     },
     {
       "id": "prod-1790943432150-c3gp",
@@ -538,7 +406,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T12:17:12.150Z",
-      "updatedAt": "2026-12-14T09:17:45.694Z"
+      "updatedAt": "2026-12-23T12:59:54.873Z"
     },
     {
       "id": "prod-1790943062119-kp6y",
@@ -667,7 +535,7 @@
         }
       ],
       "createdAt": "2026-10-02T12:11:02.119Z",
-      "updatedAt": "2026-12-14T09:17:45.696Z"
+      "updatedAt": "2026-12-23T12:59:54.874Z"
     },
     {
       "id": "prod-1790942824239-8cv4",
@@ -696,7 +564,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T12:07:04.239Z",
-      "updatedAt": "2026-12-14T09:17:45.697Z"
+      "updatedAt": "2026-12-23T12:59:54.875Z"
     },
     {
       "id": "prod-1790942265849-w2g8",
@@ -725,7 +593,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T11:57:45.849Z",
-      "updatedAt": "2026-12-14T09:17:45.699Z"
+      "updatedAt": "2026-12-23T12:59:54.876Z"
     },
     {
       "id": "prod-1790942032128-89f7",
@@ -754,7 +622,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T11:53:52.128Z",
-      "updatedAt": "2026-12-14T09:17:45.701Z"
+      "updatedAt": "2026-12-23T12:59:54.877Z"
     },
     {
       "id": "prod-1790941665536-fkmm",
@@ -783,7 +651,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T11:47:45.536Z",
-      "updatedAt": "2026-12-14T09:17:45.702Z"
+      "updatedAt": "2026-12-23T12:59:54.879Z"
     },
     {
       "id": "prod-1790940725601-p66p",
@@ -812,7 +680,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T11:32:05.601Z",
-      "updatedAt": "2026-12-14T09:17:45.704Z"
+      "updatedAt": "2026-12-23T12:59:54.880Z"
     },
     {
       "id": "prod-1790940371658-px8g",
@@ -841,7 +709,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T11:26:11.658Z",
-      "updatedAt": "2026-12-14T09:17:45.705Z"
+      "updatedAt": "2026-12-23T12:59:54.881Z"
     },
     {
       "id": "prod-1790937167653-iigi",
@@ -870,7 +738,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T10:32:47.653Z",
-      "updatedAt": "2026-12-14T09:17:45.707Z"
+      "updatedAt": "2026-12-23T12:59:54.882Z"
     },
     {
       "id": "prod-1790936182415-msck",
@@ -899,7 +767,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T10:16:22.415Z",
-      "updatedAt": "2026-12-14T09:17:45.709Z"
+      "updatedAt": "2026-12-23T12:59:54.883Z"
     },
     {
       "id": "prod-1790935912543-46vi",
@@ -928,7 +796,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T10:11:52.543Z",
-      "updatedAt": "2026-12-14T09:17:45.711Z"
+      "updatedAt": "2026-12-23T12:59:54.884Z"
     },
     {
       "id": "prod-1790934108385-ln23",
@@ -957,7 +825,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T09:41:48.385Z",
-      "updatedAt": "2026-12-14T09:17:45.713Z"
+      "updatedAt": "2026-12-23T12:59:54.885Z"
     },
     {
       "id": "prod-1790933627323-uymp",
@@ -986,7 +854,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T09:33:47.323Z",
-      "updatedAt": "2026-12-14T09:17:45.714Z"
+      "updatedAt": "2026-12-23T12:59:54.887Z"
     },
     {
       "id": "prod-1790932992211-y8t5",
@@ -1015,7 +883,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T09:23:12.211Z",
-      "updatedAt": "2026-12-14T09:17:45.715Z"
+      "updatedAt": "2026-12-23T12:59:54.889Z"
     },
     {
       "id": "prod-1790932847819-2s46",
@@ -1044,7 +912,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T09:20:47.819Z",
-      "updatedAt": "2026-12-14T09:17:45.717Z"
+      "updatedAt": "2026-12-23T12:59:54.890Z"
     },
     {
       "id": "prod-1790929531231-hgkk",
@@ -1073,7 +941,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T08:25:31.231Z",
-      "updatedAt": "2026-12-14T09:17:45.718Z"
+      "updatedAt": "2026-12-23T12:59:54.891Z"
     },
     {
       "id": "prod-1790928671920-en03",
@@ -1102,7 +970,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T08:11:11.920Z",
-      "updatedAt": "2026-12-14T09:17:45.719Z"
+      "updatedAt": "2026-12-23T12:59:54.892Z"
     },
     {
       "id": "prod-1790928333040-3u9w",
@@ -1131,7 +999,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-02T08:05:33.040Z",
-      "updatedAt": "2026-12-14T09:17:45.720Z"
+      "updatedAt": "2026-12-23T12:59:54.893Z"
     },
     {
       "id": "prod-1790868210459-81rw",
@@ -1160,7 +1028,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T15:23:30.459Z",
-      "updatedAt": "2026-12-14T09:17:45.721Z"
+      "updatedAt": "2026-12-23T12:59:54.895Z"
     },
     {
       "id": "prod-1790866364579-cemv",
@@ -1189,7 +1057,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:52:44.579Z",
-      "updatedAt": "2026-12-14T09:17:45.722Z"
+      "updatedAt": "2026-12-23T12:59:54.896Z"
     },
     {
       "id": "prod-1790866214875-uiyo",
@@ -1218,7 +1086,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:50:14.875Z",
-      "updatedAt": "2026-12-14T09:17:45.723Z"
+      "updatedAt": "2026-12-23T12:59:54.897Z"
     },
     {
       "id": "prod-1790865910268-uk30",
@@ -1247,7 +1115,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:45:10.268Z",
-      "updatedAt": "2026-12-14T09:17:45.724Z"
+      "updatedAt": "2026-12-23T12:59:54.898Z"
     },
     {
       "id": "prod-1790864885646-7cxo",
@@ -1276,7 +1144,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:28:05.646Z",
-      "updatedAt": "2026-12-14T09:17:45.725Z"
+      "updatedAt": "2026-12-23T12:59:54.900Z"
     },
     {
       "id": "prod-1790864479107-q6ht",
@@ -1305,7 +1173,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:21:19.107Z",
-      "updatedAt": "2026-12-14T09:17:45.726Z"
+      "updatedAt": "2026-12-23T12:59:54.901Z"
     },
     {
       "id": "prod-1790864139945-eyvn",
@@ -1334,7 +1202,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:15:39.945Z",
-      "updatedAt": "2026-12-14T09:17:45.727Z"
+      "updatedAt": "2026-12-23T12:59:54.903Z"
     },
     {
       "id": "prod-1790863974022-czcc",
@@ -1363,7 +1231,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:12:54.022Z",
-      "updatedAt": "2026-12-14T09:17:45.728Z"
+      "updatedAt": "2026-12-23T12:59:54.904Z"
     },
     {
       "id": "prod-1790863628604-pwq4",
@@ -1392,7 +1260,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:07:08.604Z",
-      "updatedAt": "2026-12-14T09:17:45.730Z"
+      "updatedAt": "2026-12-23T12:59:54.905Z"
     },
     {
       "id": "prod-1790863313236-reez",
@@ -1421,7 +1289,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T14:01:53.236Z",
-      "updatedAt": "2026-12-14T09:17:45.731Z"
+      "updatedAt": "2026-12-23T12:59:54.907Z"
     },
     {
       "id": "prod-1790863163396-179k",
@@ -1450,7 +1318,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T13:59:23.396Z",
-      "updatedAt": "2026-12-14T09:17:45.732Z"
+      "updatedAt": "2026-12-23T12:59:54.908Z"
     },
     {
       "id": "prod-1790862876076-248x",
@@ -1479,7 +1347,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T13:54:36.076Z",
-      "updatedAt": "2026-12-14T09:17:45.733Z"
+      "updatedAt": "2026-12-23T12:59:54.909Z"
     },
     {
       "id": "prod-1790862534741-c5dv",
@@ -1508,7 +1376,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T13:48:54.741Z",
-      "updatedAt": "2026-12-14T09:17:45.734Z"
+      "updatedAt": "2026-12-23T12:59:54.911Z"
     },
     {
       "id": "prod-1790862379851-07vp",
@@ -1537,7 +1405,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T13:46:19.851Z",
-      "updatedAt": "2026-12-14T09:17:45.735Z"
+      "updatedAt": "2026-12-23T12:59:54.912Z"
     },
     {
       "id": "prod-1790862051163-x94a",
@@ -1566,7 +1434,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T13:40:51.163Z",
-      "updatedAt": "2026-12-14T09:17:45.736Z"
+      "updatedAt": "2026-12-23T12:59:54.913Z"
     },
     {
       "id": "prod-1790855698575-l39k",
@@ -1595,7 +1463,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:54:58.575Z",
-      "updatedAt": "2026-12-14T09:17:45.737Z"
+      "updatedAt": "2026-12-23T12:59:54.915Z"
     },
     {
       "id": "prod-1790855541368-bp3c",
@@ -1624,7 +1492,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:52:21.368Z",
-      "updatedAt": "2026-12-14T09:17:45.738Z"
+      "updatedAt": "2026-12-23T12:59:54.916Z"
     },
     {
       "id": "prod-1790855186841-eclf",
@@ -1653,7 +1521,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:46:26.841Z",
-      "updatedAt": "2026-12-14T09:17:45.739Z"
+      "updatedAt": "2026-12-23T12:59:54.917Z"
     },
     {
       "id": "prod-1790854914616-qqhn",
@@ -1682,7 +1550,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:41:54.616Z",
-      "updatedAt": "2026-12-14T09:17:45.741Z"
+      "updatedAt": "2026-12-23T12:59:54.919Z"
     },
     {
       "id": "prod-1790854696457-2q6t",
@@ -1711,7 +1579,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:38:16.457Z",
-      "updatedAt": "2026-12-14T09:17:45.742Z"
+      "updatedAt": "2026-12-23T12:59:54.921Z"
     },
     {
       "id": "prod-1790854392649-ydtb",
@@ -1740,7 +1608,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:33:12.649Z",
-      "updatedAt": "2026-12-14T09:17:45.744Z"
+      "updatedAt": "2026-12-23T12:59:54.922Z"
     },
     {
       "id": "prod-1790854095026-flxm",
@@ -1769,7 +1637,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:28:15.026Z",
-      "updatedAt": "2026-12-14T09:17:45.745Z"
+      "updatedAt": "2026-12-23T12:59:54.923Z"
     },
     {
       "id": "prod-1790853710321-vaky",
@@ -1798,7 +1666,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:21:50.321Z",
-      "updatedAt": "2026-12-14T09:17:45.746Z"
+      "updatedAt": "2026-12-23T12:59:54.924Z"
     },
     {
       "id": "prod-1790853572241-e4ur",
@@ -1827,7 +1695,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:19:32.241Z",
-      "updatedAt": "2026-12-14T09:17:45.747Z"
+      "updatedAt": "2026-12-23T12:59:54.925Z"
     },
     {
       "id": "prod-1790853355675-3mtk",
@@ -1856,7 +1724,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:15:55.675Z",
-      "updatedAt": "2026-12-14T09:17:45.748Z"
+      "updatedAt": "2026-12-23T12:59:54.927Z"
     },
     {
       "id": "prod-1790852668731-bbyh",
@@ -1885,7 +1753,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:04:28.731Z",
-      "updatedAt": "2026-12-14T09:17:45.750Z"
+      "updatedAt": "2026-12-23T12:59:54.928Z"
     },
     {
       "id": "prod-1790852525755-328w",
@@ -1914,7 +1782,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T11:02:05.755Z",
-      "updatedAt": "2026-12-14T09:17:45.751Z"
+      "updatedAt": "2026-12-23T12:59:54.929Z"
     },
     {
       "id": "prod-1790852177364-91d2",
@@ -1943,7 +1811,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:56:17.364Z",
-      "updatedAt": "2026-12-14T09:17:45.752Z"
+      "updatedAt": "2026-12-23T12:59:54.931Z"
     },
     {
       "id": "prod-1790852036349-i5pg",
@@ -1972,7 +1840,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:53:56.349Z",
-      "updatedAt": "2026-12-14T09:17:45.753Z"
+      "updatedAt": "2026-12-23T12:59:54.932Z"
     },
     {
       "id": "prod-1790851696604-m46t",
@@ -2001,7 +1869,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:48:16.604Z",
-      "updatedAt": "2026-12-14T09:17:45.754Z"
+      "updatedAt": "2026-12-23T12:59:54.933Z"
     },
     {
       "id": "prod-1790851559949-lug5",
@@ -2030,7 +1898,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:45:59.949Z",
-      "updatedAt": "2026-12-14T09:17:45.755Z"
+      "updatedAt": "2026-12-23T12:59:54.935Z"
     },
     {
       "id": "prod-1790851408132-zfze",
@@ -2059,7 +1927,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:43:28.132Z",
-      "updatedAt": "2026-12-14T09:17:45.756Z"
+      "updatedAt": "2026-12-23T12:59:54.936Z"
     },
     {
       "id": "prod-1790850109422-rsep",
@@ -2088,7 +1956,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:21:49.422Z",
-      "updatedAt": "2026-12-14T09:17:45.757Z"
+      "updatedAt": "2026-12-23T12:59:54.937Z"
     },
     {
       "id": "prod-1790849885494-hu91",
@@ -2117,7 +1985,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:18:05.494Z",
-      "updatedAt": "2026-12-14T09:17:45.758Z"
+      "updatedAt": "2026-12-23T12:59:54.939Z"
     },
     {
       "id": "prod-1790848807128-20cw",
@@ -2146,7 +2014,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T10:00:07.128Z",
-      "updatedAt": "2026-12-14T09:17:45.760Z"
+      "updatedAt": "2026-12-23T12:59:54.940Z"
     },
     {
       "id": "prod-1790848559288-zs5w",
@@ -2175,7 +2043,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:55:59.288Z",
-      "updatedAt": "2026-12-14T09:17:45.760Z"
+      "updatedAt": "2026-12-23T12:59:54.941Z"
     },
     {
       "id": "prod-1790848303191-nv21",
@@ -2204,7 +2072,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:51:43.191Z",
-      "updatedAt": "2026-12-14T09:17:45.761Z"
+      "updatedAt": "2026-12-23T12:59:54.943Z"
     },
     {
       "id": "prod-1790848093648-cyth",
@@ -2233,7 +2101,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:48:13.648Z",
-      "updatedAt": "2026-12-14T09:17:45.762Z"
+      "updatedAt": "2026-12-23T12:59:54.944Z"
     },
     {
       "id": "prod-1790847966304-nna5",
@@ -2262,7 +2130,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:46:06.305Z",
-      "updatedAt": "2026-12-14T09:17:45.763Z"
+      "updatedAt": "2026-12-23T12:59:54.945Z"
     },
     {
       "id": "prod-1790847762896-z14m",
@@ -2291,7 +2159,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:42:42.896Z",
-      "updatedAt": "2026-12-14T09:17:45.764Z"
+      "updatedAt": "2026-12-23T12:59:54.946Z"
     },
     {
       "id": "prod-1790847336713-fy85",
@@ -2320,7 +2188,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:35:36.713Z",
-      "updatedAt": "2026-12-14T09:17:45.765Z"
+      "updatedAt": "2026-12-23T12:59:54.947Z"
     },
     {
       "id": "prod-1790847037769-mwh4",
@@ -2349,7 +2217,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:30:37.769Z",
-      "updatedAt": "2026-12-14T09:17:45.766Z"
+      "updatedAt": "2026-12-23T12:59:54.948Z"
     },
     {
       "id": "prod-1790846750098-uhj3",
@@ -2378,7 +2246,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:25:50.098Z",
-      "updatedAt": "2026-12-14T09:17:45.767Z"
+      "updatedAt": "2026-12-23T12:59:54.950Z"
     },
     {
       "id": "prod-1790846274467-waxv",
@@ -2407,7 +2275,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:17:54.467Z",
-      "updatedAt": "2026-12-14T09:17:45.768Z"
+      "updatedAt": "2026-12-23T12:59:54.951Z"
     },
     {
       "id": "prod-1790846010195-xb32",
@@ -2436,7 +2304,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:13:30.195Z",
-      "updatedAt": "2026-12-14T09:17:45.769Z"
+      "updatedAt": "2026-12-23T12:59:54.952Z"
     },
     {
       "id": "prod-1790845845187-z3xt",
@@ -2465,7 +2333,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:10:45.187Z",
-      "updatedAt": "2026-12-14T09:17:45.770Z"
+      "updatedAt": "2026-12-23T12:59:54.953Z"
     },
     {
       "id": "prod-1790845500739-1jc5",
@@ -2494,7 +2362,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:05:00.739Z",
-      "updatedAt": "2026-12-14T09:17:45.771Z"
+      "updatedAt": "2026-12-23T12:59:54.954Z"
     },
     {
       "id": "prod-1790845328451-4otk",
@@ -2523,7 +2391,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T09:02:08.451Z",
-      "updatedAt": "2026-12-14T09:17:45.772Z"
+      "updatedAt": "2026-12-23T12:59:54.955Z"
     },
     {
       "id": "prod-1790844981196-4l6j",
@@ -2552,7 +2420,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T08:56:21.196Z",
-      "updatedAt": "2026-12-14T09:17:45.772Z"
+      "updatedAt": "2026-12-23T12:59:54.957Z"
     },
     {
       "id": "prod-1790844448844-te8k",
@@ -2581,7 +2449,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T08:47:28.844Z",
-      "updatedAt": "2026-12-14T09:17:45.774Z"
+      "updatedAt": "2026-12-23T12:59:54.958Z"
     },
     {
       "id": "prod-1790843695397-rw71",
@@ -2610,7 +2478,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T08:34:55.397Z",
-      "updatedAt": "2026-12-14T09:17:45.775Z"
+      "updatedAt": "2026-12-23T12:59:54.959Z"
     },
     {
       "id": "prod-1790842733598-dcyx",
@@ -2639,7 +2507,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-10-01T08:18:53.598Z",
-      "updatedAt": "2026-12-14T09:17:45.776Z"
+      "updatedAt": "2026-12-23T12:59:54.960Z"
     },
     {
       "id": "prod-1790326545710-zrkh",
@@ -2668,7 +2536,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-25T08:55:45.710Z",
-      "updatedAt": "2026-12-14T09:17:45.777Z"
+      "updatedAt": "2026-12-23T12:59:54.962Z"
     },
     {
       "id": "prod-1790259428500-zdbb",
@@ -2800,7 +2668,7 @@
         }
       ],
       "createdAt": "2026-09-24T14:17:08.500Z",
-      "updatedAt": "2026-12-14T09:17:45.778Z"
+      "updatedAt": "2026-12-23T12:59:54.963Z"
     },
     {
       "id": "prod-1790258779410-1prp",
@@ -2829,7 +2697,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T14:06:19.410Z",
-      "updatedAt": "2026-12-14T09:17:45.779Z"
+      "updatedAt": "2026-12-23T12:59:54.964Z"
     },
     {
       "id": "prod-1790258717179-k3lv",
@@ -2858,7 +2726,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T14:05:17.179Z",
-      "updatedAt": "2026-12-14T09:17:45.779Z"
+      "updatedAt": "2026-12-23T12:59:54.965Z"
     },
     {
       "id": "prod-1790258391445-yl2v",
@@ -2887,7 +2755,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:59:51.445Z",
-      "updatedAt": "2026-12-14T09:17:45.780Z"
+      "updatedAt": "2026-12-23T12:59:54.967Z"
     },
     {
       "id": "prod-1790258337491-jcru",
@@ -2916,7 +2784,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:58:57.491Z",
-      "updatedAt": "2026-12-14T09:17:45.781Z"
+      "updatedAt": "2026-12-23T12:59:54.968Z"
     },
     {
       "id": "prod-1790258295106-qfev",
@@ -2945,7 +2813,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:58:15.106Z",
-      "updatedAt": "2026-12-14T09:17:45.782Z"
+      "updatedAt": "2026-12-23T12:59:54.970Z"
     },
     {
       "id": "prod-1790258185286-ijdk",
@@ -2974,7 +2842,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:56:25.286Z",
-      "updatedAt": "2026-12-14T09:17:45.783Z"
+      "updatedAt": "2026-12-23T12:59:54.974Z"
     },
     {
       "id": "prod-1790258138070-e8o5",
@@ -3003,7 +2871,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:55:38.070Z",
-      "updatedAt": "2026-12-14T09:17:45.784Z"
+      "updatedAt": "2026-12-23T12:59:54.975Z"
     },
     {
       "id": "prod-1790258033587-3dxx",
@@ -3032,7 +2900,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:53:53.587Z",
-      "updatedAt": "2026-12-14T09:17:45.785Z"
+      "updatedAt": "2026-12-23T12:59:54.977Z"
     },
     {
       "id": "prod-1790257993219-qti2",
@@ -3061,7 +2929,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:53:13.219Z",
-      "updatedAt": "2026-12-14T09:17:45.786Z"
+      "updatedAt": "2026-12-23T12:59:54.978Z"
     },
     {
       "id": "prod-1790257929907-ucfy",
@@ -3090,7 +2958,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:52:09.907Z",
-      "updatedAt": "2026-12-14T09:17:45.787Z"
+      "updatedAt": "2026-12-23T12:59:54.980Z"
     },
     {
       "id": "prod-1790257884660-1119",
@@ -3119,7 +2987,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:51:24.660Z",
-      "updatedAt": "2026-12-14T09:17:45.788Z"
+      "updatedAt": "2026-12-23T12:59:54.981Z"
     },
     {
       "id": "prod-1790257837915-atjk",
@@ -3148,7 +3016,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:50:37.915Z",
-      "updatedAt": "2026-12-14T09:17:45.789Z"
+      "updatedAt": "2026-12-23T12:59:54.983Z"
     },
     {
       "id": "prod-1790257731659-vzsj",
@@ -3177,7 +3045,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:48:51.659Z",
-      "updatedAt": "2026-12-14T09:17:45.790Z"
+      "updatedAt": "2026-12-23T12:59:54.984Z"
     },
     {
       "id": "prod-1790257678365-4btv",
@@ -3206,7 +3074,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:47:58.365Z",
-      "updatedAt": "2026-12-14T09:17:45.791Z"
+      "updatedAt": "2026-12-23T12:59:54.985Z"
     },
     {
       "id": "prod-1790257579719-dm04",
@@ -3235,7 +3103,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:46:19.719Z",
-      "updatedAt": "2026-12-14T09:17:45.792Z"
+      "updatedAt": "2026-12-23T12:59:54.987Z"
     },
     {
       "id": "prod-1790257364268-yz8h",
@@ -3264,7 +3132,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:42:44.268Z",
-      "updatedAt": "2026-12-14T09:17:45.793Z"
+      "updatedAt": "2026-12-23T12:59:54.988Z"
     },
     {
       "id": "prod-1790257311982-er9y",
@@ -3293,7 +3161,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:41:51.982Z",
-      "updatedAt": "2026-12-14T09:17:45.794Z"
+      "updatedAt": "2026-12-23T12:59:54.990Z"
     },
     {
       "id": "prod-1790257220820-sl3g",
@@ -3322,7 +3190,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:40:20.820Z",
-      "updatedAt": "2026-12-14T09:17:45.795Z"
+      "updatedAt": "2026-12-23T12:59:54.991Z"
     },
     {
       "id": "prod-1790257116492-9nxi",
@@ -3351,7 +3219,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:38:36.492Z",
-      "updatedAt": "2026-12-14T09:17:45.796Z"
+      "updatedAt": "2026-12-23T12:59:54.992Z"
     },
     {
       "id": "prod-1790257007807-j71u",
@@ -3380,7 +3248,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:36:47.807Z",
-      "updatedAt": "2026-12-14T09:17:45.797Z"
+      "updatedAt": "2026-12-23T12:59:54.994Z"
     },
     {
       "id": "prod-1790256879461-ei7a",
@@ -3409,7 +3277,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-24T13:34:39.462Z",
-      "updatedAt": "2026-12-14T09:17:45.798Z"
+      "updatedAt": "2026-12-23T12:59:54.995Z"
     },
     {
       "id": "prod-rec-1790066189556-45",
@@ -3438,7 +3306,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.120Z",
-      "updatedAt": "2026-12-14T09:17:45.798Z"
+      "updatedAt": "2026-12-23T12:59:55.010Z"
     },
     {
       "id": "prod-rec-1790066189556-44",
@@ -3467,7 +3335,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.112Z",
-      "updatedAt": "2026-12-14T09:17:45.799Z"
+      "updatedAt": "2026-12-23T12:59:55.012Z"
     },
     {
       "id": "prod-rec-1790066189556-42",
@@ -3496,7 +3364,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.089Z",
-      "updatedAt": "2026-12-14T09:17:45.800Z"
+      "updatedAt": "2026-12-23T12:59:55.013Z"
     },
     {
       "id": "prod-rec-1790066189556-41",
@@ -3525,7 +3393,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.079Z",
-      "updatedAt": "2026-12-14T09:17:45.801Z"
+      "updatedAt": "2026-12-23T12:59:55.014Z"
     },
     {
       "id": "prod-rec-1790066189556-40",
@@ -3554,7 +3422,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.071Z",
-      "updatedAt": "2026-12-14T09:17:45.802Z"
+      "updatedAt": "2026-12-23T12:59:55.015Z"
     },
     {
       "id": "prod-rec-1790066189556-37",
@@ -3583,7 +3451,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.046Z",
-      "updatedAt": "2026-12-14T09:17:45.803Z"
+      "updatedAt": "2026-12-23T12:59:55.017Z"
     },
     {
       "id": "prod-rec-1790066189556-36",
@@ -3612,7 +3480,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.037Z",
-      "updatedAt": "2026-12-14T09:17:45.805Z"
+      "updatedAt": "2026-12-23T12:59:55.018Z"
     },
     {
       "id": "prod-rec-1790066189556-35",
@@ -3641,7 +3509,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.026Z",
-      "updatedAt": "2026-12-14T09:17:45.805Z"
+      "updatedAt": "2026-12-23T12:59:55.019Z"
     },
     {
       "id": "prod-rec-1790066189556-34",
@@ -3670,7 +3538,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.018Z",
-      "updatedAt": "2026-12-14T09:17:45.806Z"
+      "updatedAt": "2026-12-23T12:59:55.020Z"
     },
     {
       "id": "prod-rec-1790066189556-33",
@@ -3699,7 +3567,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:30.008Z",
-      "updatedAt": "2026-12-14T09:17:45.807Z"
+      "updatedAt": "2026-12-23T12:59:55.021Z"
     },
     {
       "id": "prod-rec-1790066189556-32",
@@ -3728,7 +3596,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.994Z",
-      "updatedAt": "2026-12-14T09:17:45.808Z"
+      "updatedAt": "2026-12-23T12:59:55.022Z"
     },
     {
       "id": "prod-rec-1790066189556-31",
@@ -3757,7 +3625,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.981Z",
-      "updatedAt": "2026-12-14T09:17:45.809Z"
+      "updatedAt": "2026-12-23T12:59:55.023Z"
     },
     {
       "id": "prod-rec-1790066189556-30",
@@ -3786,7 +3654,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.970Z",
-      "updatedAt": "2026-12-14T09:17:45.810Z"
+      "updatedAt": "2026-12-23T12:59:55.024Z"
     },
     {
       "id": "prod-rec-1790066189556-29",
@@ -3815,7 +3683,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.958Z",
-      "updatedAt": "2026-12-14T09:17:45.811Z"
+      "updatedAt": "2026-12-23T12:59:55.026Z"
     },
     {
       "id": "prod-rec-1790066189556-28",
@@ -3844,7 +3712,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.947Z",
-      "updatedAt": "2026-12-14T09:17:45.813Z"
+      "updatedAt": "2026-12-23T12:59:55.027Z"
     },
     {
       "id": "prod-rec-1790066189556-27",
@@ -3873,7 +3741,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.935Z",
-      "updatedAt": "2026-12-14T09:17:45.814Z"
+      "updatedAt": "2026-12-23T12:59:55.028Z"
     },
     {
       "id": "prod-rec-1790066189556-26",
@@ -3902,7 +3770,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.924Z",
-      "updatedAt": "2026-12-14T09:17:45.815Z"
+      "updatedAt": "2026-12-23T12:59:55.030Z"
     },
     {
       "id": "prod-rec-1790066189556-25",
@@ -3931,7 +3799,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.913Z",
-      "updatedAt": "2026-12-14T09:17:45.816Z"
+      "updatedAt": "2026-12-23T12:59:55.031Z"
     },
     {
       "id": "prod-rec-1790066189556-24",
@@ -3960,7 +3828,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.906Z",
-      "updatedAt": "2026-12-14T09:17:45.817Z"
+      "updatedAt": "2026-12-23T12:59:55.032Z"
     },
     {
       "id": "prod-rec-1790066189556-23",
@@ -3989,7 +3857,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.897Z",
-      "updatedAt": "2026-12-14T09:17:45.818Z"
+      "updatedAt": "2026-12-23T12:59:55.033Z"
     },
     {
       "id": "prod-rec-1790066189556-22",
@@ -4018,7 +3886,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.888Z",
-      "updatedAt": "2026-12-14T09:17:45.819Z"
+      "updatedAt": "2026-12-23T12:59:55.034Z"
     },
     {
       "id": "prod-rec-1790066189556-20",
@@ -4047,7 +3915,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.868Z",
-      "updatedAt": "2026-12-14T09:17:45.820Z"
+      "updatedAt": "2026-12-23T12:59:55.035Z"
     },
     {
       "id": "prod-rec-1790066189556-19",
@@ -4076,7 +3944,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.860Z",
-      "updatedAt": "2026-12-14T09:17:45.821Z"
+      "updatedAt": "2026-12-23T12:59:55.036Z"
     },
     {
       "id": "prod-rec-1790066189556-18",
@@ -4105,7 +3973,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.852Z",
-      "updatedAt": "2026-12-14T09:17:45.822Z"
+      "updatedAt": "2026-12-23T12:59:55.037Z"
     },
     {
       "id": "prod-rec-1790066189556-17",
@@ -4134,7 +4002,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.845Z",
-      "updatedAt": "2026-12-14T09:17:45.823Z"
+      "updatedAt": "2026-12-23T12:59:55.038Z"
     },
     {
       "id": "prod-rec-1790066189556-16",
@@ -4163,7 +4031,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.836Z",
-      "updatedAt": "2026-12-14T09:17:45.825Z"
+      "updatedAt": "2026-12-23T12:59:55.038Z"
     },
     {
       "id": "prod-rec-1790066189556-11",
@@ -4192,7 +4060,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.787Z",
-      "updatedAt": "2026-12-14T09:17:45.826Z"
+      "updatedAt": "2026-12-23T12:59:55.039Z"
     },
     {
       "id": "prod-rec-1790066189556-9",
@@ -4221,7 +4089,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.769Z",
-      "updatedAt": "2026-12-14T09:17:45.827Z"
+      "updatedAt": "2026-12-23T12:59:55.040Z"
     },
     {
       "id": "prod-rec-1790066189556-8",
@@ -4250,7 +4118,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.759Z",
-      "updatedAt": "2026-12-14T09:17:45.828Z"
+      "updatedAt": "2026-12-23T12:59:55.041Z"
     },
     {
       "id": "prod-rec-1790066189556-7",
@@ -4279,7 +4147,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.750Z",
-      "updatedAt": "2026-12-14T09:17:45.829Z"
+      "updatedAt": "2026-12-23T12:59:55.042Z"
     },
     {
       "id": "prod-rec-1790066189556-6",
@@ -4308,7 +4176,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.741Z",
-      "updatedAt": "2026-12-14T09:17:45.830Z"
+      "updatedAt": "2026-12-23T12:59:55.043Z"
     },
     {
       "id": "prod-rec-1790066189556-5",
@@ -4337,7 +4205,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.735Z",
-      "updatedAt": "2026-12-14T09:17:45.831Z"
+      "updatedAt": "2026-12-23T12:59:55.044Z"
     },
     {
       "id": "prod-rec-1790066189556-4",
@@ -4366,7 +4234,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.729Z",
-      "updatedAt": "2026-12-14T09:17:45.832Z"
+      "updatedAt": "2026-12-23T12:59:55.045Z"
     },
     {
       "id": "prod-rec-1790066189556-3",
@@ -4395,7 +4263,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.721Z",
-      "updatedAt": "2026-12-14T09:17:45.833Z"
+      "updatedAt": "2026-12-23T12:59:55.046Z"
     },
     {
       "id": "prod-rec-1790066189556-2",
@@ -4424,7 +4292,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-22T08:36:29.709Z",
-      "updatedAt": "2026-12-14T09:17:45.834Z"
+      "updatedAt": "2026-12-23T12:59:55.047Z"
     },
     {
       "id": "prod-1789558601406-iv3d",
@@ -4453,7 +4321,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-16T11:36:41.406Z",
-      "updatedAt": "2026-12-14T09:17:45.835Z"
+      "updatedAt": "2026-12-23T12:59:55.048Z"
     },
     {
       "id": "prod-1789558149566-cwd7",
@@ -4482,7 +4350,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-16T11:29:09.566Z",
-      "updatedAt": "2026-12-14T09:17:45.835Z"
+      "updatedAt": "2026-12-23T12:59:55.049Z"
     },
     {
       "id": "prod-1788945524001-0f01",
@@ -4511,7 +4379,7 @@
       "options": [],
       "variants": [],
       "createdAt": "2026-09-09T09:18:44.010Z",
-      "updatedAt": "2026-12-14T09:17:45.837Z"
+      "updatedAt": "2026-12-23T12:59:55.049Z"
     }
   ],
   "categories": [
@@ -5204,8 +5072,8 @@
       "logo": "https://picsum.photos/seed/bank/200/100",
       "order": 1,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "2",
@@ -5217,8 +5085,8 @@
       "logo": "https://picsum.photos/seed/telecom/200/100",
       "order": 2,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "3",
@@ -5230,8 +5098,8 @@
       "logo": "https://picsum.photos/seed/tech/200/100",
       "order": 3,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "4",
@@ -5243,8 +5111,8 @@
       "logo": "https://picsum.photos/seed/construction/200/100",
       "order": 4,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "5",
@@ -5256,8 +5124,8 @@
       "logo": "https://picsum.photos/seed/hospital/200/100",
       "order": 5,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     }
   ],
   "partners": [
@@ -5269,8 +5137,8 @@
       "website": "https://arknet.co.ao",
       "order": 1,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-2",
@@ -5280,8 +5148,8 @@
       "website": "https://arknet.co.ao",
       "order": 2,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-3",
@@ -5291,8 +5159,8 @@
       "website": "https://arknet.co.ao",
       "order": 3,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-4",
@@ -5302,8 +5170,8 @@
       "website": "https://arknet.co.ao",
       "order": 4,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-5",
@@ -5313,8 +5181,8 @@
       "website": "https://arknet.co.ao",
       "order": 5,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-6",
@@ -5324,8 +5192,8 @@
       "website": "https://arknet.co.ao",
       "order": 6,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-7",
@@ -5335,8 +5203,8 @@
       "website": "https://arknet.co.ao",
       "order": 7,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-8",
@@ -5346,8 +5214,8 @@
       "website": "https://arknet.co.ao",
       "order": 8,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-9",
@@ -5357,8 +5225,8 @@
       "website": "https://arknet.co.ao",
       "order": 9,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-10",
@@ -5368,8 +5236,8 @@
       "website": "https://arknet.co.ao",
       "order": 10,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-11",
@@ -5379,8 +5247,8 @@
       "website": "https://arknet.co.ao",
       "order": 11,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-12",
@@ -5390,8 +5258,8 @@
       "website": "https://arknet.co.ao",
       "order": 12,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-13",
@@ -5401,8 +5269,8 @@
       "website": "https://arknet.co.ao",
       "order": 13,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     },
     {
       "id": "partner-14",
@@ -5412,8 +5280,8 @@
       "website": "https://arknet.co.ao",
       "order": 14,
       "active": true,
-      "createdAt": "2026-12-14T09:17:51.275Z",
-      "updatedAt": "2026-12-14T09:17:51.275Z"
+      "createdAt": "2026-12-23T13:23:14.442Z",
+      "updatedAt": "2026-12-23T13:23:14.442Z"
     }
   ],
   "projects": [
@@ -6060,7 +5928,7 @@
         "active": true
       }
     ],
-    "updatedAt": "2026-12-14T09:17:45.974Z"
+    "updatedAt": "2026-12-23T12:59:55.118Z"
   },
   "activities": [
     {

@@ -164,11 +164,10 @@ function UnifiedLoginForm() {
     const cleanEmail = loginEmail.trim().toLowerCase()
 
     try {
-      // 1. Verificar se é uma conta de Administrador / Editor
+      // 1. Verificar se é uma das contas oficiais do painel (Admin ou Editor)
       const isAdminAccount =
-        cleanEmail.endsWith('@arknet.ao') ||
-        cleanEmail.endsWith('@arknet.co.ao') ||
-        cleanEmail === 'arknet133@gmail.com'
+        cleanEmail === 'arknet133@gmail.com' ||
+        cleanEmail === 'editor@arknet.ao'
 
       if (isAdminAccount) {
         const adminRes = await adminLogin(cleanEmail, loginPassword)

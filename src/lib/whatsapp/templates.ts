@@ -5,15 +5,17 @@
 
 import { StoreOrder } from '../data-store'
 import { formatProdutoPrice } from '../format-produto-price'
+import { JMATOS_BANK_DETAILS } from '../fatura-config'
 
 export const ARKNET_BANK_DETAILS = {
   mcxNumber: '+244 935 208 449',
   holder: 'J.MATOS TECNOLOGIA LDA',
-  nif: '5412398760',
-  baiIban: 'AO06 0040 0000 1234 5678 9012 3',
-  bfaIban: 'AO06 0006 0000 9876 5432 1098 7',
-  bicIban: 'AO06 0051 0000 5544 3322 1100 9',
-  contactPhone: '+244 935 208 449',
+  nif: JMATOS_BANK_DETAILS.nif,
+  bfaIban: JMATOS_BANK_DETAILS.bfaIban,
+  bciIban: JMATOS_BANK_DETAILS.bciIban,
+  bpcIban: JMATOS_BANK_DETAILS.bpcIban,
+  accounts: JMATOS_BANK_DETAILS.accounts,
+  contactPhone: JMATOS_BANK_DETAILS.phone,
 }
 
 /**
@@ -54,8 +56,9 @@ export function getPaymentInstructionsMessage(order: StoreOrder): string {
     `*1. Multicaixa Express (MCX)*\n` +
     `• Número Comercial: *${ARKNET_BANK_DETAILS.mcxNumber}*\n\n` +
     `*2. Transferência Bancária*\n` +
-    `• *Banco BAI:* \`${ARKNET_BANK_DETAILS.baiIban}\`\n` +
-    `• *Banco BFA:* \`${ARKNET_BANK_DETAILS.bfaIban}\`\n` +
+    `${ARKNET_BANK_DETAILS.accounts
+      .map((acc) => `• *${acc.label}:* \`${acc.iban}\``)
+      .join('\n')}\n` +
     `• *Titular:* ${ARKNET_BANK_DETAILS.holder}\n` +
     `• *NIF:* ${ARKNET_BANK_DETAILS.nif}\n` +
     `• *Descritivo:* ${order.orderNumber}\n\n` +

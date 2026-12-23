@@ -204,7 +204,7 @@ export async function processIncomingWhatsAppMessage(
 
     await sendWhatsAppTextMessage(senderPhone, summaryMsg)
 
-    // Resposta 2: Instruções de Pagamento (MCX + BAI / BFA)
+    // Resposta 2: Instruções de Pagamento (MCX + BFA / BCI / BPC)
     const paymentMsg = getPaymentInstructionsMessage(order)
     responsesToSend.push(paymentMsg)
 

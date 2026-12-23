@@ -33,22 +33,20 @@ import { useCart } from '@/lib/cart'
 import { useWishlist } from '@/lib/wishlist-store'
 import { dataStore, StoreProduct, ProductVariant } from '@/lib/data-store'
 import { formatProdutoPrice } from '@/lib/format-produto-price'
+import { JMATOS_BANK_DETAILS } from '@/lib/fatura-config'
 import ProductCard from '@/components/product-card'
 import { useToast } from '@/lib/toast-context'
 import ReserveProductModal from '@/components/reserve-product-modal'
 import { guessColorHex, isColorOption } from '@/lib/color-utils'
 
-// Gerador Inteligente de Ficha Técnica Detalhada por Categoria
+// Gerador de Ficha Técnica Neutra a partir dos dados reais do produto
 function getCategorySpecs(product: StoreProduct, selectedVariant?: ProductVariant) {
-  const cat = (product.category || '').toLowerCase()
-  const name = (product.name || '').toLowerCase()
-
   const commonSpecs = [
     { label: 'Modelo / Referência', value: product.name },
     { label: 'Código SKU', value: selectedVariant?.sku || product.sku || `JMT-${product.id.toUpperCase()}` },
     { label: 'Categoria Comercial', value: product.category },
     ...(product.brand ? [{ label: 'Marca / Fabricante', value: product.brand }] : []),
-    { label: 'Condição do Equipamento', value: '100% Novo em Caixa Selada com Selo de Autenticidade' },
+    { label: 'Condição', value: 'Artigo Novo em Embalagem Original' },
     {
       label: 'Disponibilidade de Stock',
       value:
@@ -60,8 +58,7 @@ function getCategorySpecs(product: StoreProduct, selectedVariant?: ProductVarian
           ? 'Disponível para Entrega Imediata (Sede Luanda)'
           : 'Em Trânsito / Reposição Prevista para Angola',
     },
-    { label: 'Homologação e Normas', value: 'Conformidade INACOM / CE / FCC / ISO 9001' },
-    { label: 'Garantia Oficial', value: '12 a 24 Meses com Assistência Técnica J.Matos Tecnologia' },
+    { label: 'Garantia Oficial', value: product.warranty || '12 Meses com Assistência J.Matos Tecnologia' },
   ]
 
   // Adicionar opções selecionadas da variante na ficha técnica
@@ -81,75 +78,21 @@ function getCategorySpecs(product: StoreProduct, selectedVariant?: ProductVarian
     })
   }
 
-  if (cat.includes('smartphone') || name.includes('iphone') || name.includes('android')) {
-    return [
-      ...commonSpecs,
-      { label: 'Processador / Chipset', value: name.includes('iphone') ? 'Apple A18 Pro / Neural Engine 16-Core' : 'Octa-Core de Alto Desempenho 4nm' },
-      { label: 'Ecrã & Resolução', value: name.includes('iphone') ? 'Super Retina XDR OLED 120Hz ProMotion' : 'AMOLED FHD+ 120Hz com Proteção Gorilla Glass' },
-      { label: 'Sistema de Câmaras', value: 'Sensor Principal de 48 MP + Ultra Grande Angular + Teleobjetiva' },
-      { label: 'Conectividade Móvel', value: '5G Dual SIM (Nano-SIM + eSIM) / Wi-Fi 7 / Bluetooth 5.4' },
-      { label: 'Segurança & Biometria', value: name.includes('iphone') ? 'Face ID com Sensor TrueDepth' : 'Leitor de Impressão Digital Sob o Ecrã' },
-    ]
-  }
-
-  if (cat.includes('rede') || name.includes('roteador') || name.includes('switch') || name.includes('wi-fi') || name.includes('router') || name.includes('tp-link')) {
-    return [
-      ...commonSpecs,
-      { label: 'Interface de Rede', value: 'Portas Gigabit Ethernet RJ45 10/100/1000 Mbps + Slots SFP' },
-      { label: 'Normas Sem Fios', value: 'IEEE 802.11ax/ac/n/g/b (Wi-Fi 6 Dual Band 2.4/5GHz)' },
-      { label: 'Velocidade Wireless', value: 'Até 3000 Mbps agregados com tecnologia MU-MIMO e Beamforming' },
-      { label: 'Segurança & Firewall', value: 'WPA3-Enterprise, VLAN 802.1Q, QoS, VPN WireGuard/IPSec' },
-    ]
-  }
-
-  if (cat.includes('computador') || cat.includes('portáteis') || name.includes('notebook') || name.includes('portátil') || name.includes('hp')) {
-    return [
-      ...commonSpecs,
-      { label: 'Processador / Arquitetura', value: 'Intel Core / AMD Ryzen Multi-Core de Alta Eficiência' },
-      { label: 'Memória RAM', value: selectedVariant?.options?.find(o => o.optionName.toLowerCase().includes('ram'))?.value || 'DDR4 / DDR5 High Speed' },
-      { label: 'Armazenamento', value: selectedVariant?.options?.find(o => o.optionName.toLowerCase().includes('armazenamento') || o.optionName.toLowerCase().includes('ssd'))?.value || 'SSD NVMe M.2 PCIe Gen4' },
-      { label: 'Sistema Operativo', value: 'Windows 11 Pro Corporativo Pré-instalado' },
-    ]
-  }
-
   return [
     ...commonSpecs,
-    { label: 'Ambiente de Aplicação', value: 'Empresarial, Corporativo e Residencial de Alto Desempenho' },
-    { label: 'Alimentação & Voltagem', value: '100-240V AC / Bivolt Automático ou USB' },
-    { label: 'Compatibilidade', value: 'Universal com sistemas informáticos e redes existentes em Angola' },
+    { label: 'Aplicação', value: 'Uso Profissional, Comercial ou Pessoal' },
+    { label: 'Procedência', value: 'Fornecimento Verificado pela Loja J.Matos Tecnologia' },
   ]
 }
 
 function getPackageContents(product: StoreProduct, selectedVariant?: ProductVariant): string[] {
-  const cat = (product.category || '').toLowerCase()
-  const name = (product.name || '').toLowerCase()
   const variantLabel = selectedVariant?.options?.map(o => o.value).join(', ')
 
-  if (cat.includes('smartphone') || name.includes('iphone')) {
-    return [
-      `1x ${product.name} ${variantLabel ? `(${variantLabel})` : ''}`,
-      '1x Cabo USB-C de Carregamento Rápido em Tecido Trançado',
-      '1x Chave Extratora de Bandeja SIM',
-      '1x Guia de Iniciação Rápida e Documentação Oficial',
-      '1x Certificado de Garantia Oficial J.Matos Tecnologia',
-    ]
-  }
-
-  if (cat.includes('rede') || name.includes('roteador') || name.includes('switch') || name.includes('router')) {
-    return [
-      `1x ${product.name} ${variantLabel ? `(${variantLabel})` : ''}`,
-      '1x Adaptador de Alimentação AC / Fonte de Energia 220V',
-      '1x Cabo de Rede Ethernet RJ45 Cat6 de Alta Velocidade',
-      '1x Manual de Configuração Rápida em Português',
-      '1x Certificado de Conformidade e Garantia Técnica',
-    ]
-  }
-
   return [
-    `1x ${product.name} ${variantLabel ? `(${variantLabel})` : ''}`,
-    '1x Acessórios Oficiais e Cabos de Ligação',
-    '1x Manual de Instruções do Utilizador',
-    '1x Certificado de Garantia Oficial J.Matos Tecnologia',
+    `1x ${product.name} ${variantLabel ? `(${variantLabel})` : ''}`.trim(),
+    'Embalagem original e componentes incluídos de fábrica (conforme modelo)',
+    'Documentação oficial do fabricante (quando aplicável)',
+    'Comprovativo e Garantia Comercial J.Matos Tecnologia',
   ]
 }
 
@@ -922,7 +865,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
             <div className="p-6 sm:p-10 text-slate-700 text-sm leading-relaxed space-y-6">
               <div>
                 <h3 className="text-lg font-black text-slate-900 mb-3">
-                  Descrição Executiva do Equipamento
+                  Descrição do Produto
                 </h3>
                 <p className="whitespace-pre-wrap leading-relaxed text-slate-600">
                   {product.description}
@@ -932,19 +875,19 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
               <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
                   <h4 className="font-extrabold text-xs uppercase text-slate-900 mb-1.5">
-                    Cenários &amp; Aplicações Recomendadas
+                    Aplicação &amp; Utilização Recomendada
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">
-                    {product.applications || 'Ideal para ambientes corporativos, infraestruturas de telecomunicações, escritórios modernos e entidades que exigem fiabilidade e funcionamento contínuo.'}
+                    {product.applications || 'Solução versátil adequada para uso profissional, comercial ou pessoal, concebida para responder com fiabilidade às tarefas do dia a dia.'}
                   </p>
                 </div>
 
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
                   <h4 className="font-extrabold text-xs uppercase text-slate-900 mb-1.5">
-                    Integração e Suporte Técnico Especializado
+                    Qualidade &amp; Acompanhamento Comercial
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Totalmente compatível com as nossas soluções de Redes Estruturadas, Links Dedicados, Cibersegurança Gerida e Centrais Telefónicas VoIP.
+                    Artigo comercializado com verificação de procedência, apoio na escolha da opção mais adequada às suas necessidades e atendimento pós-venda em Angola.
                   </p>
                 </div>
               </div>
@@ -957,7 +900,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-lg font-black text-slate-900">
-                    Especificações Técnicas de Hardware &amp; Normas
+                    Especificações &amp; Características do Produto
                   </h3>
                   {variantLabel && (
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -1039,16 +982,16 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="p-5 border border-slate-200 rounded-2xl bg-slate-50">
-                  <h5 className="font-black text-slate-900 text-xs uppercase mb-1">Substituição Rápida &amp; SLA Local</h5>
+                  <h5 className="font-black text-slate-900 text-xs uppercase mb-1">Substituição &amp; Assistência Local</h5>
                   <p className="text-slate-600">
-                    Dispomos de stock sobressalente em Luanda para assegurar reposições céleres sem necessidade de esperar por envios internacionais demorados.
+                    Atendimento local em Luanda para análise, garantia e encaminhamento rápido em caso de inconformidade coberta.
                   </p>
                 </div>
 
                 <div className="p-5 border border-slate-200 rounded-2xl bg-slate-50">
-                  <h5 className="font-black text-slate-900 text-xs uppercase mb-1">Apoio na Instalação &amp; Configuração</h5>
+                  <h5 className="font-black text-slate-900 text-xs uppercase mb-1">Apoio Pós-Venda e Orientação</h5>
                   <p className="text-slate-600">
-                    A nossa equipa de engenheiros certificados pode prestar apoio no comissionamento, montagem em bastidor e parametrização do equipamento.
+                    A nossa equipa presta esclarecimentos após a compra, orientação de utilização e apoio técnico adequado a cada artigo.
                   </p>
                 </div>
               </div>
@@ -1086,7 +1029,7 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                     Métodos de Pagamento
                   </h4>
                   <p className="text-slate-600">
-                    Transferência Bancária (BAI, BFA, BIC, BMA), Referência Multicaixa Express e Faturas Proforma a 30 dias para contas corporativas.
+                    Transferência Bancária (BFA, BCI, BPC), Referência Multicaixa Express e Faturas Proforma a 30 dias para contas corporativas.
                   </p>
                 </div>
 
@@ -1116,8 +1059,8 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
                 a: 'A sua reserva é registada com número único e garantia de prioridade. Assim que o lote de equipamentos der entrada no armazém em Luanda, a nossa equipa entrará em contacto direto consigo antes de disponibilizar para venda pública.',
               },
               {
-                q: 'A J.Matos Tecnologia presta assistência técnica e instalação?',
-                a: 'Sim. Dispomos de técnicos e engenheiros habilitados para prestar apoio na instalação, montagem em bastidor, conectorização e configuração completa dos equipamentos.',
+                q: 'A J.Matos Tecnologia presta apoio pós-venda e suporte técnico?',
+                a: 'Sim. A nossa equipa presta acompanhamento pós-venda, esclarecimento de dúvidas e suporte técnico adequado a cada tipo de produto adquirido na loja.',
               },
               {
                 q: 'Quais os prazos de entrega para fora de Luanda?',
@@ -1265,10 +1208,13 @@ export default function ProductDetailPageClient({ id }: { id: string }) {
 
               <div className="p-3.5 bg-primary/5 border border-primary/20 rounded-xl text-[11px] text-slate-900">
                 <p className="font-bold">Coordenadas Bancárias para Liquidação (Grupo ARKNET):</p>
-                <p className="text-slate-600 mt-0.5 font-mono">
-                  BAI: AO06.0040.0000.1234.5678.9012.3<br />
-                  BFA: AO06.0006.0000.9876.5432.1098.7
-                </p>
+                <div className="text-slate-600 mt-0.5 font-mono space-y-0.5">
+                  {JMATOS_BANK_DETAILS.accounts.map((acc) => (
+                    <p key={acc.bank}>
+                      {acc.bank}: {acc.iban}
+                    </p>
+                  ))}
+                </div>
               </div>
 
               <div className="pt-2 flex gap-3">

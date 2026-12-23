@@ -68,7 +68,7 @@ export default function FaturaJMatos({ order, onClose }: FaturaJMatosProps) {
   const valorIva = Math.round((subtotal - baseTributavel) * 100) / 100
 
   const handleCopyIban = (iban: string) => {
-    navigator.clipboard.writeText(iban.replace(/\s+/g, ''))
+    navigator.clipboard.writeText(iban.replace(/[\s.]+/g, ''))
   }
 
   return (
@@ -293,50 +293,22 @@ export default function FaturaJMatos({ order, onClose }: FaturaJMatosProps) {
                 </div>
 
                 <div className="space-y-1 text-[9.5px] font-mono">
-                  <div className="flex items-center justify-between p-1 bg-white border border-slate-200">
-                    <div>
-                      <span className="font-bold text-slate-900">BAI:</span>{' '}
-                      <span className="text-slate-800">{JMATOS_BANK_DETAILS.baiIban}</span>
+                  {JMATOS_BANK_DETAILS.accounts.map((acc) => (
+                    <div key={acc.bank} className="flex items-center justify-between p-1 bg-white border border-slate-200">
+                      <div>
+                        <span className="font-bold text-slate-900">{acc.bank}:</span>{' '}
+                        <span className="text-slate-800">{acc.iban}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyIban(acc.iban)}
+                        className="text-[#1E78C2] hover:text-[#16609c] p-0.5 print:hidden"
+                        title="Copiar IBAN"
+                      >
+                        <Copy className="h-3 w-3" />
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyIban(JMATOS_BANK_DETAILS.baiIban)}
-                      className="text-[#1E78C2] hover:text-[#16609c] p-0.5 print:hidden"
-                      title="Copiar IBAN"
-                    >
-                      <Copy className="h-3 w-3" />
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between p-1 bg-white border border-slate-200">
-                    <div>
-                      <span className="font-bold text-slate-900">BFA:</span>{' '}
-                      <span className="text-slate-800">{JMATOS_BANK_DETAILS.bfaIban}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyIban(JMATOS_BANK_DETAILS.bfaIban)}
-                      className="text-[#1E78C2] hover:text-[#16609c] p-0.5 print:hidden"
-                      title="Copiar IBAN"
-                    >
-                      <Copy className="h-3 w-3" />
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between p-1 bg-white border border-slate-200">
-                    <div>
-                      <span className="font-bold text-slate-900">ATLÂNTICO:</span>{' '}
-                      <span className="text-slate-800">{JMATOS_BANK_DETAILS.atlanticoIban}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyIban(JMATOS_BANK_DETAILS.atlanticoIban)}
-                      className="text-[#1E78C2] hover:text-[#16609c] p-0.5 print:hidden"
-                      title="Copiar IBAN"
-                    >
-                      <Copy className="h-3 w-3" />
-                    </button>
-                  </div>
+                  ))}
                 </div>
 
                 <p className="text-[9px] text-slate-500 mt-1.5">

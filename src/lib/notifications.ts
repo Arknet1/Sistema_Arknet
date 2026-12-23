@@ -21,7 +21,7 @@ async function getMailer() {
         tls: { rejectUnauthorized: false, minVersion: 'TLSv1.2' },
       }),
       from: process.env.SMTP_FROM || `"ARKNET Sistema" <${user}>`,
-      adminEmail: user || 'arknet40@gmail.com',
+      adminEmail: user || 'arknet133@gmail.com',
     }
   }
 
@@ -35,14 +35,14 @@ async function getMailer() {
         secure: false,
         auth: { user: testAccount.user, pass: testAccount.pass },
       }),
-      from: '"ARKNET Notificações (Teste)" <arknet40@gmail.com>',
-      adminEmail: 'arknet40@gmail.com',
+      from: '"ARKNET Notificações (Teste)" <arknet133@gmail.com>',
+      adminEmail: 'arknet133@gmail.com',
     }
   } catch {
     return {
       transporter: null,
-      from: '"ARKNET" <arknet40@gmail.com>',
-      adminEmail: 'arknet40@gmail.com',
+      from: '"ARKNET" <arknet133@gmail.com>',
+      adminEmail: 'arknet133@gmail.com',
     }
   }
 }
@@ -202,9 +202,23 @@ export async function notifyNewLead(lead: any) {
 }
 
 /**
- * Notifica a equipa e o candidato sobre uma nova candidatura recebida na secção Talentos
+ * E-mail institucional predefinido para recepção de currículos da secção Talentos
  */
-export async function notifyNewTalentApplication(application: {
+export const TALENTOS_DEFAULT_EMAIL = 'recrutamento@jmatostecnologias.net'
+
+/**
+ * Resolve o e-mail de destino dos currículos enviados pela área de Talentos
+ */
+export function getTalentosRecipientEmail(): string {
+  const configured = (
+    process.env.TALENTOS_EMAIL ||
+    process.env.TALENTOS_RECIPIENT_EMAIL ||
+    ''
+  ).trim()
+  return configured || TALENTOS_DEFAULT_EMAIL
+}
+
+export interface TalentApplicationNotificationPayload {
   id: string
   name: string
   email: string
@@ -213,19 +227,49 @@ export async function notifyNewTalentApplication(application: {
   academicBackground: string
   presentation: string
   cvFileName?: string
-}) {
-  try {
-    const { transporter, from, adminEmail } = await getMailer()
-    if (!transporter) return
+  cvBuffer?: Buffer
+  cvFilePath?: string
+}
 
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.arknet.co.ao'
-    const esc = (val: string) =>
-      String(val || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
+/**
+ * Constrói os envelopes de e-mail (equipa de recrutamento + confirmação ao candidato)
+ * incluindo o currículo PDF em anexo quando disponível.
+ */
+export function buildTalentNotificationEmails(
+  application: TalentApplicationNotificationPayload,
+  from: string
+) {
+  const recipientEmail = getTalentosRecipientEmail()
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.arknet.co.ao'
+  const esc = (val: string) =>
+    String(val || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
 
-    const internalHtml = `<!DOCTYPE html>
+  const cvFileName = application.cvFileName || 'curriculo.pdf'
+  const attachments: Array<{
+    filename: string
+    content?: Buffer
+    path?: string
+    contentType: string
+  }> = []
+
+  if (application.cvBuffer && application.cvBuffer.length > 0) {
+    attachments.push({
+      filename: cvFileName,
+      content: application.cvBuffer,
+      contentType: 'application/pdf',
+    })
+  } else if (application.cvFilePath) {
+    attachments.push({
+      filename: cvFileName,
+      path: application.cvFilePath,
+      contentType: 'application/pdf',
+    })
+  }
+
+  const internalHtml = `<!DOCTYPE html>
 <html lang="pt">
 <body style="font-family: sans-serif; background: #f8fafc; padding: 20px;">
   <div style="max-width: 580px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
@@ -241,7 +285,7 @@ export async function notifyNewTalentApplication(application: {
         <tr><td style="padding: 4px 0;"><strong>Telefone:</strong></td><td>${esc(application.phone)}</td></tr>
         <tr><td style="padding: 4px 0;"><strong>Área de Interesse:</strong></td><td><strong style="color: #0B1F5B;">${esc(application.interestArea)}</strong></td></tr>
         <tr><td style="padding: 4px 0;"><strong>Formação Académica:</strong></td><td>${esc(application.academicBackground)}</td></tr>
-        <tr><td style="padding: 4px 0;"><strong>Currículo PDF:</strong></td><td>${esc(application.cvFileName || 'Anexado no servidor')}</td></tr>
+        <tr><td style="padding: 4px 0;"><strong>Currículo PDF:</strong></td><td>${esc(cvFileName)} ${attachments.length > 0 ? '(anexado a este e-mail)' : '(disponível no servidor)'}</td></tr>
       </table>
       <div style="margin-top: 16px; background: #f1f5f9; padding: 12px; border-left: 3px solid #E30613; border-radius: 4px;">
         <strong>Apresentação Pessoal:</strong><br />
@@ -252,7 +296,7 @@ export async function notifyNewTalentApplication(application: {
 </body>
 </html>`
 
-    const candidateHtml = `<!DOCTYPE html>
+  const candidateHtml = `<!DOCTYPE html>
 <html lang="pt">
 <body style="font-family: sans-serif; background: #f8fafc; padding: 20px;">
   <div style="max-width: 560px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
@@ -273,21 +317,53 @@ export async function notifyNewTalentApplication(application: {
 </body>
 </html>`
 
-    await transporter.sendMail({
-      from,
-      to: adminEmail,
-      subject: `[Talentos ARKNET] Nova candidatura: ${application.name} (${application.interestArea})`,
-      html: internalHtml,
-    })
+  const internalMail = {
+    from,
+    to: recipientEmail,
+    replyTo: application.email || undefined,
+    subject: `[Talentos ARKNET] Nova candidatura: ${application.name} (${application.interestArea})`,
+    html: internalHtml,
+    attachments,
+  }
 
-    if (application.email) {
-      await transporter.sendMail({
+  const candidateMail = application.email
+    ? {
         from,
         to: application.email,
         subject: `ARKNET Talentos - Confirmação de Candidatura (${application.id})`,
         html: candidateHtml,
-      })
+      }
+    : null
+
+  return {
+    recipientEmail,
+    internalMail,
+    candidateMail,
+  }
+}
+
+/**
+ * Notifica a equipa de recrutamento (com currículo PDF em anexo) e o candidato
+ */
+export async function notifyNewTalentApplication(
+  application: TalentApplicationNotificationPayload
+) {
+  try {
+    const { transporter, from } = await getMailer()
+    if (!transporter) return
+
+    const { recipientEmail, internalMail, candidateMail } =
+      buildTalentNotificationEmails(application, from)
+
+    await transporter.sendMail(internalMail)
+
+    if (candidateMail) {
+      await transporter.sendMail(candidateMail)
     }
+
+    console.log(
+      `[Notificação Talentos] Candidatura ${application.id} encaminhada para ${recipientEmail} (anexos: ${internalMail.attachments.length}).`
+    )
   } catch (err: any) {
     console.warn('[Notificação Talentos] Erro não bloqueante:', err.message)
   }

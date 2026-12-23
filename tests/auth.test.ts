@@ -32,8 +32,8 @@ describe('Autenticação e Segurança (Criptografia & Sessões)', () => {
 
   it('deve criar e verificar tokens de sessão JWT com HMAC-SHA256', () => {
     const payload = {
-      userId: 'usr-admin-test',
-      email: 'admin@arknet.co.ao',
+      userId: 'user-admin',
+      email: 'arknet133@gmail.com',
       role: 'admin',
     }
 
@@ -49,8 +49,8 @@ describe('Autenticação e Segurança (Criptografia & Sessões)', () => {
 
   it('deve rejeitar tokens adulterados', () => {
     const payload = {
-      userId: 'usr-admin-test',
-      email: 'admin@arknet.co.ao',
+      userId: 'user-admin',
+      email: 'arknet133@gmail.com',
       role: 'admin',
     }
 

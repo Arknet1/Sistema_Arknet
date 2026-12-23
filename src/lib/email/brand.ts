@@ -129,7 +129,7 @@ export const ASSETS = {
   socialWhatsapp: '/images/social/whatsapp.png',
 } as const
 
-export const UNSUBSCRIBE_EMAIL = process.env.SMTP_USER || 'arknet40@gmail.com'
+export const UNSUBSCRIBE_EMAIL = process.env.SMTP_USER || 'arknet133@gmail.com'
 
 // ---------------------------------------------------------------------------
 // DIMENSÕES DO TEMPLATE
