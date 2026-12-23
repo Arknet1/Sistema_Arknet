@@ -79,49 +79,60 @@ function CheckoutContent() {
     }
   }, [items.length, submittedOrder, isAuthLoading, router])
 
-  // 1. BLOQUEIO: Se o cliente não estiver autenticado
+  // 1. IDENTIFICAÇÃO: Se o cliente não estiver autenticado
   if (!isAuthLoading && !customer && !submittedOrder) {
     return (
-      <main className="min-h-screen py-16 bg-slate-900 flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white border border-slate-200 p-8 shadow-2xl text-center">
-          <div className="w-16 h-16 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-5 border border-amber-200">
-            <Lock className="h-8 w-8" />
+      <main className="min-h-dvh py-12 sm:py-16 bg-background flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center justify-between gap-3 pb-5 border-b border-slate-100">
+            <Image
+              src={jmatosLogo}
+              alt="J.Matos Tecnologia"
+              width={140}
+              height={42}
+              className="h-9 w-auto object-contain"
+            />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
+              <Lock className="h-3.5 w-3.5 text-primary" />
+              <span>Checkout seguro</span>
+            </span>
           </div>
 
-          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full inline-block mb-3">
-            Acesso Restrito a Clientes
-          </span>
+          <div className="mt-6 text-left">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Inicie sessão para concluir a compra
+            </h1>
 
-          <h1 className="text-2xl font-black text-slate-900 uppercase">
-            Identificação de Cliente Obrigatória
-          </h1>
+            <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Para registar a encomenda, acompanhar o estado do pedido e emitir a fatura proforma em nome da sua conta ou empresa, entre com o seu e-mail ou crie uma conta em segundos.
+            </p>
+          </div>
 
-          <p className="text-xs text-slate-600 mt-3 leading-relaxed">
-            Para finalizar a encomenda, emitir fatura proforma institucional e garantir a assistência técnica dos equipamentos, é necessário ter uma conta de cliente ativa na loja.
-          </p>
-
-          <div className="mt-8 space-y-3">
+          <div className="mt-7 space-y-3">
             <Link
               href="/login?redirect=/loja/checkout"
-              className="w-full bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-wider py-3.5 transition flex items-center justify-center gap-2 shadow-md"
+              className="w-full min-h-[44px] bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-xs"
             >
-              <span>Iniciar Sessão para Comprar</span>
+              <span>Entrar na Minha Conta</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
 
             <Link
               href="/login?tab=registo&redirect=/loja/checkout"
-              className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold text-xs uppercase tracking-wider py-3.5 transition flex items-center justify-center gap-2 shadow-md"
+              className="w-full min-h-[44px] bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2"
             >
-              <span>Criar Conta Cliente Gratuita</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Criar Conta Gratuita</span>
+              <ArrowRight className="h-4 w-4 text-slate-500" />
             </Link>
+          </div>
 
+          <div className="mt-6 pt-4 border-t border-slate-100 text-center">
             <Link
               href="/loja/carrinho"
-              className="inline-block text-xs text-slate-500 hover:text-slate-800 font-semibold pt-2"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 text-xs text-slate-600 hover:text-primary font-semibold transition"
             >
-              &larr; Voltar ao Carrinho de Compras
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Voltar ao Carrinho de Compras</span>
             </Link>
           </div>
         </div>

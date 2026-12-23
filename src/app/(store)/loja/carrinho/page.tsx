@@ -82,9 +82,9 @@ export default function CarrinhoPage() {
               <span>Sessão iniciada como <strong>{customer.name}</strong></span>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5 bg-amber-50 border border-amber-200 px-4 py-2 text-amber-900 text-xs font-semibold rounded">
-              <Lock className="h-4 w-4 text-amber-600" />
-              <span>Acesso restrito: Login necessário para finalizar a compra</span>
+            <div className="flex items-center gap-2.5 bg-slate-100 border border-slate-200 px-4 py-2 text-slate-700 text-xs font-semibold rounded-lg">
+              <Lock className="h-4 w-4 text-primary shrink-0" />
+              <span>Inicie sessão na sua conta de cliente para concluir o pedido</span>
             </div>
           )}
         </div>
@@ -249,12 +249,12 @@ export default function CarrinhoPage() {
                 </button>
               ) : (
                 <div className="mt-6 space-y-2.5">
-                  <div className="p-3 bg-amber-50 border border-amber-200 rounded text-amber-900 text-xs">
-                    <p className="font-bold flex items-center gap-1.5 mb-1">
-                      <Lock className="h-3.5 w-3.5 text-amber-700" />
-                      Conta de Cliente Obrigatória
+                  <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 text-xs">
+                    <p className="font-bold flex items-center gap-1.5 mb-1 text-slate-900">
+                      <Lock className="h-3.5 w-3.5 text-primary shrink-0" />
+                      Identificação necessária no checkout
                     </p>
-                    <p className="text-[11px] text-amber-800 leading-snug">
+                    <p className="text-[11px] text-slate-600 leading-snug">
                       Inicie sessão ou crie uma conta gratuita para finalizar a encomenda e emitir a fatura proforma.
                     </p>
                   </div>
